@@ -467,17 +467,17 @@
             }
         }
 
-        // Auto-fix old Firestore image URLs to local assets/webp/ folder structure
+        // Auto-fix legacy sammakwana21 image URLs to local assets/webp/
         function fixImageUrl(url) {
             if (!url) return url;
             if (url.includes('sammakwana21.github.io/Portfolio/assets/')) {
-                url = url.replace(/^https?:\/\/sammakwana21\.github\.io\/Portfolio\//i, '');
+                return url
+                    .replace(/^https?:\/\/sammakwana21\.github\.io\/Portfolio\//i, '')
+                    .replace('/assets/', '/assets/webp/')
+                    .replace(/^assets\//, 'assets/webp/')
+                    .replace(/\.(jpg|jpeg|png)$/i, '.webp');
             }
-            if (url.includes('assets/webp/')) return url;
-            return url
-                .replace('/assets/', '/assets/webp/')
-                .replace(/^assets\//, 'assets/webp/')
-                .replace(/\.(jpg|jpeg|png)$/i, '.webp');
+            return url;
         }
 
         function renderProjects(projects) {
