@@ -1783,8 +1783,8 @@
             }
         }
 
-        // ─── Auto-logout (2 min inactivity) ───
-        const INACTIVITY_LIMIT = 2 * 60 * 1000; // 2 minutes
+        // ─── Auto-logout (15 min inactivity) ───
+        const INACTIVITY_LIMIT = 15 * 60 * 1000; // 15 minutes
         const WARN_BEFORE = 30 * 1000;           // warn 30s before logout
         let inactivityTimer = null;
         let warnTimer = null;
@@ -1859,6 +1859,10 @@
             btnText.innerHTML = '<span class="spinner"></span> Logging in...';
             errEl.style.display = 'none';
 
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 await signInWithEmailAndPassword(auth, email, password);
             } catch (e) {
@@ -1914,6 +1918,10 @@
         // ─── PROJECTS ───
         async function loadProjects() {
             const list = document.getElementById('projects-list');
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 const q = query(collection(db, 'projects'), orderBy('order'));
                 const snap = await getDocs(q);
@@ -2034,6 +2042,10 @@
                 order: newOrder,
             };
 
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 // ── Find projects that need to be shifted ──
                 // For new project: shift all projects with order >= newOrder
@@ -2063,12 +2075,16 @@
                 loadProjects();
             } catch (e) {
                 console.error(e);
-                showToast('Error saving project.', 'error');
+                showToast('Error saving project: ' + (e.code || e.message || 'Unknown error'), 'error');
             }
         };
 
         window.deleteProject = async function (id, title) {
             if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 await deleteDoc(doc(db, 'projects', id));
                 localStorage.removeItem('portfolio_projects');
@@ -2082,6 +2098,10 @@
         window.clearAllProjects = async function () {
             if (currentProjects.length === 0) return;
             if (!confirm(`Delete all ${currentProjects.length} projects? This cannot be undone.`)) return;
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 const batch = writeBatch(db);
                 currentProjects.forEach(p => batch.delete(doc(db, 'projects', p.id)));
@@ -2098,6 +2118,10 @@
         // ─── HIDE / SHOW PROJECT ───
         window.toggleProjectVisibility = async function (id, isCurrentlyHidden) {
             const newHidden = !isCurrentlyHidden;
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 await updateDoc(doc(db, 'projects', id), { hidden: newHidden });
                 showToast(
@@ -2147,6 +2171,10 @@
 
         async function loadEducation() {
             const list = document.getElementById('education-list');
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 const seeded = await seedIfEmpty('education', SEED_EDUCATION);
                 const q = query(collection(db, 'education'), orderBy('order'));
@@ -2272,6 +2300,10 @@
                 order: parseInt(document.getElementById('edu-order-input').value) || 1,
             };
 
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 if (editingEduId) {
                     await updateDoc(doc(db, 'education', editingEduId), data);
@@ -2289,6 +2321,10 @@
 
         window.deleteEducation = async function (id, title) {
             if (!confirm(`Delete "${title}"?`)) return;
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 await deleteDoc(doc(db, 'education', id));
                 showToast('Education deleted.', 'success');
@@ -2301,6 +2337,10 @@
         // ─── SKILLS ───
         async function loadSkills() {
             const list = document.getElementById('skills-list');
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 const seeded = await seedIfEmpty('skills', SEED_SKILLS);
                 const q = query(collection(db, 'skills'), orderBy('order'));
@@ -2388,6 +2428,10 @@
                 order: parseInt(document.getElementById('skill-order-input').value) || 1,
             };
 
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 if (editingSkillId) {
                     await updateDoc(doc(db, 'skills', editingSkillId), data);
@@ -2405,6 +2449,10 @@
 
         window.deleteSkill = async function (id, title) {
             if (!confirm(`Delete "${title}"?`)) return;
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 await deleteDoc(doc(db, 'skills', id));
                 showToast('Skill deleted.', 'success');
@@ -2417,6 +2465,10 @@
         // ─── SERVICES ───
         async function loadServices() {
             const list = document.getElementById('services-list');
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 const seeded = await seedIfEmpty('services', SEED_SERVICES);
                 const q = query(collection(db, 'services'), orderBy('order'));
@@ -2524,6 +2576,10 @@
                 order: parseInt(document.getElementById('srv-order-input').value) || 1,
             };
 
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 if (editingServiceId) {
                     await updateDoc(doc(db, 'services', editingServiceId), data);
@@ -2541,6 +2597,10 @@
 
         window.deleteService = async function (id, title) {
             if (!confirm(`Delete "${title}"?`)) return;
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 await deleteDoc(doc(db, 'services', id));
                 showToast('Service deleted.', 'success');
@@ -2570,6 +2630,10 @@
 
         // ─── PROFILE ───
         async function loadProfile() {
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 const snap = await getDoc(doc(db, 'profile', 'main'));
                 if (!snap.exists()) {
@@ -2612,6 +2676,10 @@
                 instagram: document.getElementById('prof-instagram').value.trim(),
                 footerBio: document.getElementById('prof-footer-bio').value.trim(),
             };
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 await setDoc(doc(db, 'profile', 'main'), data);
                 showToast('Profile saved successfully!', 'success');
@@ -2623,6 +2691,10 @@
         // ─── CONTACTS ───
         async function loadContacts(isViewing = false) {
             const list = document.getElementById('contacts-list');
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 const q = query(collection(db, 'contacts'), orderBy('timestamp', 'desc'));
                 const snap = await getDocs(q);
@@ -2695,6 +2767,10 @@
 
         window.deleteContact = async function (id) {
             if (!confirm('Delete this message?')) return;
+            if (!auth.currentUser) {
+                showToast('Session expired. Please login again.', 'error');
+                return;
+            }
             try {
                 await deleteDoc(doc(db, 'contacts', id));
                 const contactEl = document.getElementById('contact-' + id);
