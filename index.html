@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rahul Dharjiya - Unity Game Developer</title>
+    <meta name="theme-color" content="#d9c3a0">
+
+    <!-- Self-Hosted EdgeCrop Fonts -->
+    <link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/work-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/caveat-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/jetbrains-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts/fonts.css">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="all.min.css">
+    <link rel="stylesheet" href="bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- EmailJS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        (function () { emailjs.init({ publicKey: 'OgncOBEZr4oV01D17' }); })();
+    </script>
+
+    <style>
+        .skeleton-card {
+            height: 380px;
+            width: 100%;
+        }
+
+        .skeleton-img {
+            height: 200px;
+            width: 100%;
+        }
+
+        .skeleton-content {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .skeleton-title {
+            height: 24px;
+            width: 70%;
+            margin-bottom: 1rem;
+        }
+
+        .skeleton-text {
+            height: 14px;
+            width: 100%;
+            margin-bottom: 0.5rem;
+        }
+
+        .skeleton-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        .skeleton-tag {
+            height: 20px;
+            width: 56px;
+            border-radius: 4px;
+        }
+    </style>
+    <!-- Firebase ESM import map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "firebase/app":       "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js",
+            "firebase/firestore": "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js",
+            "firebase/auth":      "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#home" class="brand-wrap">
+            <div class="brand-icon-wrapper"><i class="bi bi-unity"></i></div>
+            <div class="brand-title-group">
+                <div class="logo">Rahul Dharjiya</div>
+                <span class="brand-badge">PORTFOLIO</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-status-pill" title="Open for Unity & Game Development work">
+            <span class="pulse-dot"></span>
+            <span>Open for Work</span>
+        </div>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="subtitle">Hello, I'm</span>
+            <h1 class="animate-text">Rahul Dharjiya</h1>
+            <h2 class="animate-text-delay">Unity Game Developer & Game Designer</h2>
+            <p class="achievements">
+                <span><i class="fas fa-medal"></i> Passionate Game Developer</span>
+                <span><i class="fas fa-lightbulb"></i> Creative Problem Solver</span>
+                <span><i class="fas fa-gamepad"></i> 2D &amp; 3D Game Developer</span>
+                <!-- <span><i class="fas fa-code"></i> Technical Expert</span> -->
+            </p>
+            <p class="hero-description">
+                I'm a passionate and innovative game developer, currently pursuing a Bachelor of Science in
+                Information Technology (B.Sc. IT - Sem 5) from Vidhyadeep University. My journey into game development began with a deep love
+                for gaming.
+                <!-- Transforming creative visions into exceptional gaming experiences. Specializing in custom, optimized, and immersive mobile games that engage and delight players. -->
+            </p>
+            <div class="cta-buttons">
+                <a href="#projects" class="cta-button primary">View My Work</a>
+                <a href="#contact" class="cta-button secondary">Hire Me</a>
+                <a href="assets/Rahul_Dharjiya_Resume.pdf" download target="_blank"
+                    class="cta-button secondary"><i class="fas fa-file-pdf"></i> Resume</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="profile-paper-frame">
+                <div class="profile-circle">
+                    <img src="assets/Modern Architectural Portrait with Warm Lighting.png" alt="Rahul Dharjiya">
+                </div>
+                <div class="circle-bg"></div>
+                <div class="tech-stack">
+                    <div class="tech-icon" title="Unity"><i class="bi bi-unity"></i></div>
+                    <div class="tech-icon" title="C# & Logic"><i class="bi bi-code-slash"></i></div>
+                    <div class="tech-icon" title="Mobile Games"><i class="bi bi-phone"></i></div>
+                    <div class="tech-icon" title="Game Design"><i class="bi bi-controller"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education">
+        <div class="section-header">
+            <span class="section-subtitle">My Education</span>
+            <h2>Academic Background</h2>
+            <!-- <p class="section-description">Formal education that shaped my game development journey.</p> -->
+        </div>
+
+        <div class="education-timeline" id="dynamic-education-grid">
+            <div style="text-align:center;padding:48px;color:#6b634f;font-size:14px;width:100%">
+                Loading education...
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="section-header">
+            <span class="section-subtitle">My Skills</span>
+            <h2>Technical Skills</h2>
+        </div>
+        <div class="skills-container" id="dynamic-skills-container">
+            <div style="text-align:center;padding:48px;color:#6b634f;font-size:14px;width:100%">
+                Loading skills...
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="section-header">
+            <span class="section-subtitle">My Recent Work</span>
+            <h2>Featured Projects</h2>
+            <p class="section-description">A selection of my recent game development projects showcasing technical
+                skills and creative solutions.</p>
+        </div>
+
+        <!-- Projects loaded dynamically from Firebase Firestore -->
+        <div class="project-grid" id="dynamic-projects-grid">
+            <div id="projects-loading"
+                style="grid-column:1/-1;text-align:center;padding:48px;color:#6b634f;font-size:14px;">
+                Loading projects...
+            </div>
+        </div>
+
+        <div class="center-button">
+
+            <a href="#contact" class="cta-button">Discuss Your Project <i class="fas fa-arrow-right"></i></a>
+            <!-- <a href="#contact" class="cta-button">Discuss Your Project <i class="bi bootstrap-icons/fa-arrow-right"></i></a> -->
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-header">
+            <span class="section-subtitle">What I Offer</span>
+            <h2>My Services</h2>
+            <p class="section-description">Expert solutions tailored to your specific game development needs.</p>
+        </div>
+
+        <div class="services-grid" id="dynamic-services-grid">
+            <div style="grid-column:1/-1;text-align:center;padding:48px;color:#6b634f;font-size:14px;">
+                Loading services...
+            </div>
+        </div>
+
+        <div class="center-button">
+            <a href="#contact" class="cta-button">Request Custom Service <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Let's Connect &amp; Create</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Ready to bring your vision to life?</h3>
+                <p>I'm passionate about creating immersive gaming experiences that captivate and engage. Whether you
+                    have a concept in mind or need help bringing your ideas to fruition, I'm here to collaborate.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>rahuldharjiya82@gmail.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+91 8160465287</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Surat, Gujarat, India</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Available for Remote Work</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form">
+                <div class="form-group">
+                    <input type="text" id="name" required="">
+                    <label for="name">Your Name</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" required="">
+                    <label for="email">Your Email</label>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="subject" required="">
+                    <label for="subject">Project Type</label>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" required=""></textarea>
+                    <label for="message">Tell me about your project</label>
+                </div>
+                <button type="submit" class="submit-btn">Start Collaboration <i class="fas fa-arrow-right"></i></button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <div class="footer-brand-row">
+                    <h3>Rahul Dharjiya</h3>
+                    <span class="footer-badge">UNITY DEV</span>
+                </div>
+                <p>Professional Unity Game Developer specializing in creating engaging and optimized gaming experiences
+                    for mobile platforms.</p>
+                <div class="social-links">
+                    <a href="https://github.com/Rahul12041204" target="_blank" class="social-icon" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/rahuldharjiya/" target="_blank" class="social-icon"
+                        aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:rahuldharjiya82@gmail.com" class="social-icon" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://www.instagram.com/rahul_dharjiya__1204" target="_blank" class="social-icon"
+                        aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Quick Links</h4>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#education">Education</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#services">Services</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <div class="footer-contact-info">
+                    <p><i class="fas fa-envelope"></i> rahuldharjiya82@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +91 8160465287</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Surat, Gujarat, India</p>
+                </div>
+            </div>
+        </div> <!-- 🛠️ Closing tag added here! -->
+
+        <div class="footer-bottom">
+            <p>© 2025 Rahul Dharjiya. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+    <button id="backToTop" title="Go to top" style="display:block;"><i class="fas fa-arrow-up"></i></button>
+    <!-- <i class="bi bi-git skill-icon"></i> -->
+
+    <script src="security.js"></script>
+    <script src="script.js"></script>
+
+    <!-- Firebase: Dynamic data loader (type=module) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import {
+            getFirestore,
+            collection, getDocs, doc, getDoc, addDoc, setDoc,
+            query, orderBy, serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDabsQMokDNIrc2m5AO_Mb8MnrktDIQ5_Q",
+            authDomain: "portfolio-data-3f28f.firebaseapp.com",
+            projectId: "portfolio-data-3f28f",
+            storageBucket: "portfolio-data-3f28f.firebasestorage.app",
+            messagingSenderId: "617041527384",
+            appId: "1:617041527384:web:47b6c8b6287ec69666802d",
+            measurementId: "G-7YPZRF8JGG"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // ── Seed default projects (runs once if Firestore is empty) ──
+        const BASE = 'assets/webp/';
+        const DEFAULT_PROJECTS = [
+            {
+                order: 1,
+                title: 'Save The Dog',
+                description: 'A fun physics-based puzzle where you draw a shield to protect the dog from a swarm of angry bees! Test your timing, logic, and quick thinking as each level introduces new challenges and traps. Perfect for hyper-casual players who love clever mechanics with a simple twist.',
+                imageUrl: BASE + 'SaveTheDog.webp',
+                link: '',
+                tags: ['Unity', 'C#', '2D', 'Puzzle', 'Logic Game', 'SaveTheDog']
+            },
+            {
+                order: 2,
+                title: 'Solitaire Offline Card Game',
+                description: 'Players begin with a shuffled deck and aim to stack cards in ascending order by suit — just like classic solitaire. Featuring intuitive drag-and-drop controls, undo options, and unlimited reshuffling, the game delivers a smooth, relaxing experience for both casual players and card game lovers. Built for offline play.',
+                imageUrl: BASE + 'SolitaireOffline.webp',
+                link: 'https://drive.google.com/file/d/1togNlk8qDZTKhkn0SsS3zfJ4_PZfRd9F/view?usp=sharing',
+                tags: ['Unity', 'C#', '2D', 'Card Game', 'Classic', 'Solitaire', 'Offline Game']
+            },
+            {
+                order: 3,
+                title: 'Find Difference & Solve The Puzzle',
+                description: 'Sharpen your eyes and spot the smallest visual changes across 300+ unique levels! Find hidden differences, solve visual brain teasers, and beat the clock. Integrated with hints, zoom, and leaderboards for a complete puzzle-solving experience.',
+                imageUrl: BASE + 'FindDifferences.webp',
+                link: 'https://drive.google.com/file/d/1jybXEoeW1dRu5K7HR0NQAyaVauwosCUW/view?usp=sharing',
+                tags: ['Unity', 'C#', '2D', 'Puzzle', 'Find The Differences', 'Brain Teaser']
+            },
+            {
+                order: 4,
+                title: 'Short The Ball - Puzzle Game',
+                description: 'A fun and addictive color-sorting puzzle game where you organize balls into tubes based on color. Test your logic and strategy skills with hundreds of levels that increase in difficulty. Easy to play, challenging to master!',
+                imageUrl: BASE + 'ShortTheBall.webp',
+                link: '',
+                tags: ['Unity', 'C#', '3D', 'Puzzle', 'Logic', 'Shorting Game']
+            },
+            {
+                order: 5,
+                title: 'Castle Dodge: Survival Run',
+                description: 'A fast-paced 2D mobile survival arcade game where players dodge falling rocks and missiles while collecting coins to survive as long as possible. Featuring a heart-based health system, score tracking, particle effects, and ad-integrated gameplay, set in a vibrant fantasy castle environment.',
+                imageUrl: BASE + 'CastleDodgeSurvivalRun.webp',
+                link: 'https://drive.google.com/file/d/1ldkRodQzmNptY88l3iSKajYypS_xcbZ9/view?usp=sharing',
+                tags: ['Unity', 'C#', '2D', 'Survival', 'Castle Dodge', 'Run Game', 'Ad Integrated']
+            },
+            {
+                order: 6,
+                title: 'Samurai Combat Arena',
+                description: 'A 3D mobile combat fighting game inspired by Feudal Japan, featuring an intense one-on-one battle between Yasuke and Oda. Players use Punch, Kick, Heavy Attack, Pushback, Block, Roll, Jump, Run, and combo attacks, enhanced with particle effects, hit flashes, and damage feedback. A complete round-based system with health and stamina bars.',
+                imageUrl: BASE + 'SamuraiCombatArena.webp',
+                link: 'https://drive.google.com/file/d/1WsryAt5Hq6Yl4YKHQ2qnYnbgZ0yJXlPY/view?usp=sharing',
+                tags: ['Unity', 'C#', 'Unity 3D', 'Combat', 'Samurai Game', 'Action RPG', 'Melee Fighting']
+            }
+        ];
+
+        async function seedDefaultProjects() {
+            for (const p of DEFAULT_PROJECTS) {
+                await addDoc(collection(db, 'projects'), p);
+            }
+        }
+
+        // ── Load projects from Firestore ──────────────────────────
+        async function loadProjects() {
+            const grid = document.getElementById('dynamic-projects-grid');
+
+            // 1. Show cached projects immediately if available
+            const cached = localStorage.getItem('portfolio_projects');
+            if (cached) {
+                renderProjects(JSON.parse(cached));
+            } else {
+                // Show skeletons if no cache
+                grid.innerHTML = Array(3).fill(0).map(() => `
+                    <div class="skeleton-card">
+                        <div class="skeleton-img skeleton"></div>
+                        <div class="skeleton-content">
+                            <div class="skeleton-title skeleton"></div>
+                            <div class="skeleton-text skeleton"></div>
+                            <div class="skeleton-text skeleton" style="width:90%"></div>
+                            <div class="skeleton-tags">
+                                <div class="skeleton-tag skeleton"></div>
+                                <div class="skeleton-tag skeleton"></div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            try {
+                const q = query(collection(db, 'projects'), orderBy('order'));
+                const snap = await getDocs(q);
+
+                if (snap.empty) {
+                    // Collections is empty - show hardcoded defaults
+                    const hardcodedProjects = [
+                        { order: 1, title: 'Save The Dog', description: 'A fun physics-based puzzle where you draw a shield to protect the dog from a swarm of angry bees! Test your timing, logic, and quick thinking as each level introduces new challenges and traps. Perfect for hyper-casual players who love clever mechanics with a simple twist.', imageUrl: BASE + 'SaveTheDog.webp', tags: ['Unity', 'C#', '2D', 'Puzzle', 'Logic Game', 'SaveTheDog'], link: '' },
+                        { order: 2, title: 'Solitaire Offline Card Game', description: 'Players begin with a shuffled deck and aim to stack cards in ascending order by suit — just like classic solitaire. Featuring intuitive drag-and-drop controls, undo options, and unlimited reshuffling, the game delivers a smooth, relaxing experience for both casual players and card game lovers. Built for offline play.', imageUrl: BASE + 'SolitaireOffline.webp', tags: ['Unity', 'C#', '2D', 'Card Game', 'Classic', 'Solitaire', 'Offline Game'], link: 'https://drive.google.com/file/d/1togNlk8qDZTKhkn0SsS3zfJ4_PZfRd9F/view?usp=sharing' },
+                        { order: 3, title: 'Find Difference & Solve The Puzzle', description: 'Sharpen your eyes and spot the smallest visual changes across 300+ unique levels! Find hidden differences, solve visual brain teasers, and beat the clock. Integrated with hints, zoom, and leaderboards for a complete puzzle-solving experience.', imageUrl: BASE + 'FindDifferences.webp', tags: ['Unity', 'C#', '2D', 'Puzzle', 'Find The Differences', 'Brain Teaser'], link: 'https://drive.google.com/file/d/1jybXEoeW1dRu5K7HR0NQAyaVauwosCUW/view?usp=sharing' },
+                        { order: 4, title: 'Short The Ball - Puzzle Game', description: 'A fun and addictive color-sorting puzzle game where you organize balls into tubes based on color. Test your logic and strategy skills with hundreds of levels that increase in difficulty. Easy to play, challenging to master!', imageUrl: BASE + 'ShortTheBall.webp', tags: ['Unity', 'C#', '3D', 'Puzzle', 'Logic', 'Shorting Game'], link: '' },
+                        { order: 5, title: 'Castle Dodge: Survival Run', description: 'A fast-paced 2D mobile survival arcade game where players dodge falling rocks and missiles while collecting coins to survive as long as possible. Featuring a heart-based health system, score tracking, particle effects, and ad-integrated gameplay, set in a vibrant fantasy castle environment.', imageUrl: BASE + 'CastleDodgeSurvivalRun.webp', tags: ['Unity', 'C#', '2D', 'Survival', 'Castle Dodge', 'Run Game', 'Ad Integrated'], link: 'https://drive.google.com/file/d/1ldkRodQzmNptY88l3iSKajYypS_xcbZ9/view?usp=sharing' },
+                        { order: 6, title: 'Samurai Combat Arena', description: 'A 3D mobile combat fighting game inspired by Feudal Japan, featuring an intense one-on-one battle between Yasuke and Oda. Players use Punch, Kick, Heavy Attack, Pushback, Block, Roll, Jump, Run, and combo attacks, enhanced with particle effects, hit flashes, and damage feedback. A complete round-based system with health and stamina bars.', imageUrl: BASE + 'SamuraiCombatArena.webp', tags: ['Unity', 'C#', 'Unity 3D', 'Combat', 'Samurai Game', 'Action RPG', 'Melee Fighting'], link: 'https://drive.google.com/file/d/1WsryAt5Hq6Yl4YKHQ2qnYnbgZ0yJXlPY/view?usp=sharing' }
+                    ];
+                    localStorage.setItem('portfolio_projects', JSON.stringify(hardcodedProjects));
+                    renderProjects(hardcodedProjects);
+                    return;
+                }
+
+                const projects = [];
+                snap.forEach(d => {
+                    const data = d.data();
+                    if (!data.hidden) projects.push(data); // ← Skip hidden projects
+                });
+
+                // Cache the fetched projects (only visible ones)
+                localStorage.setItem('portfolio_projects', JSON.stringify(projects));
+
+                // Render fresh data
+                renderProjects(projects);
+
+            } catch (e) {
+                console.warn('Firebase projects load failed:', e);
+                if (!cached) {
+                    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px;color:#94a3b8;">Could not load projects. Please check Firebase config.</div>`;
+                }
+            }
+        }
+
+        // Auto-fix old Firestore image URLs to local assets/webp/ folder structure
+        function fixImageUrl(url) {
+            if (!url) return url;
+            if (url.includes('sammakwana21.github.io/Portfolio/assets/')) {
+                url = url.replace(/^https?:\/\/sammakwana21\.github\.io\/Portfolio\//i, '');
+            }
+            if (url.includes('assets/webp/')) return url;
+            return url
+                .replace('/assets/', '/assets/webp/')
+                .replace(/^assets\//, 'assets/webp/')
+                .replace(/\.(jpg|jpeg|png)$/i, '.webp');
+        }
+
+        function renderProjects(projects) {
+            const grid = document.getElementById('dynamic-projects-grid');
+            grid.innerHTML = '';
+            projects.forEach((p, idx) => {
+                const tags = (p.tags || []).map(t => `<span>${t}</span>`).join('');
+                const hasLink = Boolean(p.link && p.link.trim() && p.link.trim() !== '#');
+                const imgSrc = fixImageUrl(p.imageUrl);
+                const numLabel = String(idx + 1).padStart(2, '0');
+                const cardHtml = `
+                    <div class="project-card fade-in" style="opacity:0;">
+                        <div class="project-image">
+                            ${imgSrc
+                        ? `<img src="${imgSrc}" alt="${p.title}" loading="lazy" decoding="async" width="400" height="200">`
+                        : `<div style="display:flex;align-items:center;justify-content:center;height:200px;font-size:48px;">🎮</div>`
+                    }
+                        </div>
+                        <div class="project-info">
+                            <span class="project-num">${numLabel}</span>
+                            <h3>${p.title}</h3>
+                            <p>${p.description}</p>
+                            <div class="project-tags">${tags}</div>
+                            ${hasLink ? `<span class="project-link-badge">View Project <i class="fas fa-arrow-right"></i></span>` : ''}
+                        </div>
+                    </div>`;
+                grid.innerHTML += hasLink
+                    ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="project-link">${cardHtml}</a>`
+                    : `<div class="project-link">${cardHtml}</div>`;
+            });
+
+            // Re-trigger fade observer on newly created cards
+            document.querySelectorAll('.project-card').forEach(el => {
+                el.style.opacity = '0';
+                if (window._fadeObserver) window._fadeObserver.observe(el);
+            });
+        }
+
+        async function seedDefaultProfile() {
+            const data = {
+                name: 'Rahul Dharjiya',
+                title: 'Unity Game Developer',
+                subtitle: 'Unity Game Developer & Game Designer',
+                location: 'Surat, Gujarat, India',
+                heroDescription: "I'm a passionate and innovative game developer, currently pursuing a Bachelor of Science in Information Technology (B.Sc. IT - Sem 5) from Vidhyadeep University. My journey into game development began with a deep love for gaming.",
+                email: 'rahuldharjiya82@gmail.com',
+                phone: '+91 8160465287',
+                github: 'https://github.com/Rahul12041204',
+                linkedin: 'https://www.linkedin.com/in/rahuldharjiya/',
+                instagram: 'https://www.instagram.com/rahul_dharjiya__1204',
+                imageUrl: 'assets/Modern Architectural Portrait with Warm Lighting.png',
+                footerBio: 'Professional Unity Game Developer specializing in creating engaging and optimized gaming experiences for mobile platforms.'
+            };
+            await setDoc(doc(db, 'profile', 'main'), data);
+            return data;
+        }
+
+        // ── Load profile from Firestore ───────────────────────────
+        async function loadProfile() {
+            // Show cached profile immediately
+            const cached = localStorage.getItem('portfolio_profile');
+            if (cached) {
+                updateProfileUI(JSON.parse(cached));
+            }
+
+            try {
+                const snap = await getDoc(doc(db, 'profile', 'main'));
+                let d;
+                if (!snap.exists()) {
+                    // Seed defaults if profile is missing
+                    d = await seedDefaultProfile();
+                } else {
+                    d = snap.data();
+                }
+
+                // Cache the fetched profile
+                localStorage.setItem('portfolio_profile', JSON.stringify(d));
+
+                // Update UI with fresh data
+                updateProfileUI(d);
+            } catch (e) {
+                console.warn('Firebase profile load failed:', e);
+            }
+        }
+
+        function updateProfileUI(d) {
+            if (d.name) {
+                document.querySelectorAll('.logo, .footer-info h3').forEach(el => {
+                    el.textContent = d.name;
+                });
+                const heroH1 = document.querySelector('.hero h1');
+                if (heroH1) {
+                    if (window.setHeroTitle) {
+                        window.setHeroTitle(d.name);
+                    } else {
+                        heroH1.dataset.targetText = d.name;
+                        heroH1.textContent = d.name;
+                    }
+                }
+            }
+            if (d.subtitle) {
+                const h2 = document.querySelector('.animate-text-delay');
+                if (h2) h2.textContent = d.subtitle;
+            }
+            if (d.heroDescription) {
+                const desc = document.querySelector('.hero-description');
+                if (desc) desc.textContent = d.heroDescription;
+            }
+            if (d.email) {
+                document.querySelectorAll('.contact-item p, .footer-contact-info p').forEach(el => {
+                    if (el.textContent.includes('@')) el.textContent = d.email;
+                });
+            }
+            if (d.phone) {
+                document.querySelectorAll('.contact-item p, .footer-contact-info p').forEach(el => {
+                    if (el.textContent.includes('+91')) el.textContent = d.phone;
+                });
+            }
+            if (d.location) {
+                document.querySelectorAll('.contact-item p, .footer-contact-info p').forEach(el => {
+                    if (el.textContent.includes('Surat') || el.textContent.includes('Gujarat')) el.textContent = d.location;
+                });
+            }
+            if (d.imageUrl) {
+                const img = document.querySelector('.profile-circle img');
+                const resolvedImg = /Profile[13]\.(jpg|png)/i.test(d.imageUrl)
+                    ? 'assets/Modern Architectural Portrait with Warm Lighting.png'
+                    : d.imageUrl;
+                if (img) img.src = resolvedImg;
+            }
+            if (d.github) {
+                const link = document.querySelector('a[aria-label="GitHub"]');
+                const resolvedGithub = /SamMakwana21/i.test(d.github) ? 'https://github.com/Rahul12041204' : d.github;
+                if (link) link.href = resolvedGithub;
+            }
+            if (d.linkedin) {
+                const link = document.querySelector('a[aria-label="LinkedIn"]');
+                if (link) link.href = d.linkedin;
+            }
+            if (d.instagram) {
+                const link = document.querySelector('a[aria-label="Instagram"]');
+                if (link) link.href = d.instagram;
+            }
+            if (d.footerBio) {
+                const p = document.querySelector('.footer-info p');
+                if (p) p.textContent = d.footerBio;
+            }
+        }
+
+        // ── Seed default education, skills, services ──
+        const DEFAULT_EDUCATION = [
+            {
+                order: 1,
+                degree: 'Bachelor of Science in Information Technology (B.Sc. IT)',
+                institute: 'Vidhyadeep University, Surat',
+                year: '2024 – Present (Sem 5)',
+                boardOrUniv: 'Vidhyadeep University',
+                location: 'Surat, Gujarat, India',
+                imageUrl: 'assets/vidhyadeep-university.png'
+            },
+            {
+                order: 2,
+                degree: 'Higher Secondary School (HSC)',
+                institute: 'Hariom Vidhyabhavan',
+                year: '2023 – 2024',
+                boardOrUniv: 'Gujarat Secondary and Higher Secondary Education Board',
+                location: 'Surat, Gujarat, India',
+                imageUrl: 'assets/hsc-school.jpg'
+            }
+        ];
+
+        const DEFAULT_SKILLS = [
+            { order: 1, category: 'Game Development', name: 'Unity', icon: 'bi-unity' },
+            { order: 2, category: 'Game Development', name: 'C++', icon: 'bi-code-slash' },
+            { order: 3, category: 'Game Development', name: 'C#', icon: 'bi-code-slash' },
+            { order: 4, category: 'Game Development', name: 'Game Design', icon: 'bi-controller' },
+            { order: 5, category: 'Game Development', name: '3D Modeling', icon: 'bi-box' },
+            { order: 7, category: 'Other Skills', name: 'GitHub', icon: 'bi-git' },
+            { order: 8, category: 'Other Skills', name: 'PlayConsole', icon: 'bi-google-play' },
+            { order: 9, category: 'Other Skills', name: 'UI/UX Design', icon: 'bi-palette' },
+            { order: 11, category: 'Other Skills', name: 'Game Performance Optimization', icon: 'bi-speedometer2' }
+        ];
+
+        const DEFAULT_SERVICES = [
+            {
+                order: 1,
+                title: 'Mobile Game Development',
+                description: 'Building immersive and performance-optimized mobile games for Android and iOS platforms using Unity. Focused on responsive controls, fluid gameplay, and modern design aesthetics..',
+                icon: 'fas fa-gamepad',
+                features: ['Working With Android & iOS', 'Touch & Gesture Controls', 'Performance Optimization']
+            },
+            {
+                order: 2,
+                title: 'Game Programming',
+                description: 'Structured and scalable code for 2D/3D games using Unity and C#. I specialize in building engaging gameplay systems, AI, and interaction logic tailored for different genres..',
+                icon: 'fas fa-code',
+                features: ['Custom Game Controllers', 'Gameplay Logic Machanics', 'Smart AI & Behavior Trees']
+            },
+            {
+                order: 3,
+                title: 'UI/UX Design',
+                description: 'Creating player-friendly interfaces that feel natural and enhance gameplay experience. I design clean HUDs, menus, and visual feedback that guide the player intuitively.',
+                icon: 'fas fa-palette',
+                features: ['Minimal & Interactive Menus', 'Animation & Transitions', 'In-Game HUD & Popups']
+            },
+            {
+                order: 4,
+                title: 'Bug Fixing & Optimization',
+                description: 'Enhancing performance through efficient memory use, reduced load times, and frame-rate smoothing. Also skilled in identifying and fixing logic, runtime, and build errors.',
+                icon: 'fas fa-tools',
+                features: ['Memory Management', 'FPS Improvement Techniques', 'Crash & Error Resolution']
+            }
+        ];
+
+        async function seedCollection(collectionName, items) {
+            for (const item of items) {
+                await addDoc(collection(db, collectionName), item);
+            }
+        }
+
+        // ── Load Education ──
+        function sanitizeEducation(items) {
+            return (items || []).map(item => {
+                if (item.order === 1 || /BCA|Bhagwan Mahaveer|Vidhyadeep/i.test(item.degree) || /Bhagwan Mahaveer|Vidhyadeep/i.test(item.institute)) {
+                    return {
+                        ...item,
+                        degree: 'Bachelor of Science in Information Technology (B.Sc. IT)',
+                        institute: 'Vidhyadeep University, Surat',
+                        year: '2024 – Present (Sem 5)',
+                        boardOrUniv: 'Vidhyadeep University',
+                        location: 'Surat, Gujarat, India',
+                        imageUrl: 'assets/vidhyadeep-university.png'
+                    };
+                }
+                if (item.order === 2 || /HSC|Secondary/i.test(item.degree) || /Carp Impex|Hariom/i.test(item.institute)) {
+                    return {
+                        ...item,
+                        degree: 'Higher Secondary School (HSC)',
+                        institute: 'Hariom Vidhyabhavan',
+                        year: '2023 – 2024',
+                        boardOrUniv: 'Gujarat Secondary and Higher Secondary Education Board',
+                        location: 'Surat, Gujarat, India',
+                        imageUrl: 'assets/hsc-school.jpg'
+                    };
+                }
+                return item;
+            });
+        }
+
+        async function loadEducation() {
+            const cached = localStorage.getItem('portfolio_education');
+            if (cached) renderEducation(sanitizeEducation(JSON.parse(cached)));
+
+            try {
+                const q = query(collection(db, 'education'), orderBy('order'));
+                const snap = await getDocs(q);
+                if (snap.empty) {
+                    // Firebase empty — show hardcoded defaults (seeding done from admin panel)
+                    renderEducation(DEFAULT_EDUCATION);
+                    return;
+                }
+                let items = [];
+                snap.forEach(d => items.push(d.data()));
+                items = sanitizeEducation(items);
+                localStorage.setItem('portfolio_education', JSON.stringify(items));
+                renderEducation(items);
+            } catch (e) {
+                console.warn('Firebase education load failed:', e);
+                renderEducation(DEFAULT_EDUCATION);
+            }
+        }
+
+        function renderEducation(items) {
+            const grid = document.getElementById('dynamic-education-grid');
+            grid.innerHTML = items.map(item => `
+            <div class="education-entry fade-in" style="opacity:0;">
+                <div class="education-content reverse-layout">
+                    <div class="education-text">
+                        <h3>${item.degree}</h3>
+                        <p class="education-institute">${item.institute}</p>
+                        <div class="education-details">
+                            <span class="education-year">${item.year}</span>
+                            <p><b class="edu-label">Board/University</b> : ${item.boardOrUniv}</p>
+                            <p><b class="edu-label">Location</b> : ${item.location}</p>
+                        </div>
+                    </div>
+                    <div class="education-image">
+                        <img src="${item.imageUrl || ''}" alt="${item.degree}">
+                    </div>
+                </div>
+            </div>`).join('');
+
+            document.querySelectorAll('.education-entry').forEach(el => {
+                el.style.opacity = '0';
+                if (window._fadeObserver) window._fadeObserver.observe(el);
+            });
+        }
+
+        // ── Load Skills ──
+        async function loadSkills() {
+            const cached = localStorage.getItem('portfolio_skills');
+            if (cached) {
+                let parsed = JSON.parse(cached);
+                parsed = parsed.filter(s => !['Multiplayer', 'Photon/Mirror Networking'].includes(s.name));
+                renderSkills(parsed);
+            }
+
+            try {
+                const q = query(collection(db, 'skills'), orderBy('order'));
+                const snap = await getDocs(q);
+                if (snap.empty) {
+                    // Firebase empty — show hardcoded defaults
+                    if (!cached) renderSkills(DEFAULT_SKILLS);
+                    return;
+                }
+                let items = [];
+                snap.forEach(d => items.push(d.data()));
+                items = items.filter(s => !['Multiplayer', 'Photon/Mirror Networking'].includes(s.name));
+                localStorage.setItem('portfolio_skills', JSON.stringify(items));
+                renderSkills(items);
+            } catch (e) {
+                console.warn('Firebase skills load failed:', e);
+                if (!cached) renderSkills(DEFAULT_SKILLS);
+            }
+        }
+
+        function renderSkills(items) {
+            const container = document.getElementById('dynamic-skills-container');
+
+            // Group by category
+            const categories = {};
+            items.forEach(item => {
+                const cat = item.category || 'Other Skills';
+                if (!categories[cat]) categories[cat] = [];
+                categories[cat].push(item);
+            });
+
+            container.innerHTML = Object.keys(categories).map(cat => `
+            <div class="skills-category">
+                <h3><span class="category-indicator"></span>${cat}</h3>
+                <div class="skills-grid">
+                    ${categories[cat].map(skill => `
+                    <div class="skill-card">
+                        <i class="bi ${skill.icon || 'bi-star'} skill-icon"></i>
+                        <span class="skill-name">${skill.name}</span>
+                    </div>`).join('')}
+                </div>
+            </div>`).join('');
+        }
+
+        // ── Load Services ──
+        async function loadServices() {
+            const cached = localStorage.getItem('portfolio_services');
+            if (cached) renderServices(JSON.parse(cached));
+
+            try {
+                const q = query(collection(db, 'services'), orderBy('order'));
+                const snap = await getDocs(q);
+                if (snap.empty) {
+                    // Firebase empty — show hardcoded defaults
+                    if (!cached) renderServices(DEFAULT_SERVICES);
+                    return;
+                }
+                const items = [];
+                snap.forEach(d => items.push(d.data()));
+                localStorage.setItem('portfolio_services', JSON.stringify(items));
+                renderServices(items);
+            } catch (e) {
+                console.warn('Firebase services load failed:', e);
+                if (!cached) renderServices(DEFAULT_SERVICES);
+            }
+        }
+
+        function renderServices(items) {
+            const grid = document.getElementById('dynamic-services-grid');
+            grid.innerHTML = items.map(item => `
+            <div class="service-card fade-in" style="opacity:0;">
+                <div class="service-icon">
+                    <i class="${item.icon || 'fas fa-star'}"></i>
+                </div>
+                <h3>${item.title}</h3>
+                <p>${item.description}</p>
+                <div class="service-features">
+                    ${(item.features || []).map(f => `<span><i class="fas fa-check"></i> ${f}</span>`).join('')}
+                </div>
+            </div>`).join('');
+
+            document.querySelectorAll('.service-card').forEach(el => {
+                el.style.opacity = '0';
+                if (window._fadeObserver) window._fadeObserver.observe(el);
+            });
+        }
+
+        // ── Custom Toast (replaces browser alert) ─────────────────
+        function showToast(msg, type) {
+            const old = document.getElementById('_fb_toast');
+            if (old) old.remove();
+            const toast = document.createElement('div');
+            toast.id = '_fb_toast';
+            const ok = type !== 'error';
+            toast.innerHTML = (ok ? '✅' : '❌') + ' &nbsp;' + msg;
+            Object.assign(toast.style, {
+                position: 'fixed', bottom: '30px', left: '50%',
+                transform: 'translateX(-50%) translateY(30px)',
+                background: '#fbf6ea',
+                color: ok ? '#2e5b3b' : '#d9593d',
+                padding: '12px 26px', borderRadius: '6px',
+                border: '2px solid ' + (ok ? '#2e5b3b' : '#d9593d'),
+                fontFamily: "'Work Sans', system-ui, sans-serif", fontSize: '14px', fontWeight: '600',
+                boxShadow: '0 3px 0 #a88e62', zIndex: '999999',
+                opacity: '0', transition: 'all 0.25s ease',
+                pointerEvents: 'none', letterSpacing: '0.2px', whiteSpace: 'nowrap',
+            });
+            document.body.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.style.opacity = '1';
+                toast.style.transform = 'translateX(-50%) translateY(0)';
+            });
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(30px)';
+                setTimeout(() => toast.remove(), 400);
+            }, 3500);
+        }
+
+        // ── Save contact form to Firestore ────────────────────────
+        function setupContactForm() {
+            const form = document.querySelector('.contact-form');
+            if (!form || form.dataset.fbReady) return;
+            form.dataset.fbReady = '1';
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('name')?.value.trim();
+                const email = document.getElementById('email')?.value.trim();
+                const subject = document.getElementById('subject')?.value.trim();
+                const message = document.getElementById('message')?.value.trim();
+
+                if (!name || !email || !message) {
+                    showToast('Please fill in all fields', 'error');
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showToast('Please enter a valid email address', 'error');
+                    return;
+                }
+
+                const submitBtn = form.querySelector('.submit-btn');
+                const originalHTML = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> &nbsp;Sending...';
+                submitBtn.disabled = true;
+
+                try {
+                    // Save to Firestore
+                    await addDoc(collection(db, 'contacts'), {
+                        name, email,
+                        subject: subject || '',
+                        message,
+                        timestamp: serverTimestamp(),
+                        read: false
+                    });
+
+                    // Send email notification via EmailJS
+                    await emailjs.send('service_n2ru1a6', 'template_f5k8el4', {
+                        name: name,
+                        email: email,
+                        subject: subject || 'Not specified',
+                        message: message
+                    });
+
+                    showToast("Message sent! I'll get back to you soon 😊", 'success');
+                    form.reset();
+                } catch (err) {
+                    console.error('Send failed:', err);
+                    showToast('Failed to send. Please try again.', 'error');
+                } finally {
+                    submitBtn.innerHTML = originalHTML;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        // ── Initialize (module is deferred — DOM is always ready) ──
+        loadProjects();
+        loadProfile();
+        loadEducation();
+        loadSkills();
+        loadServices();
+        setupContactForm();
+    </script>
+
+
+
+
+</body>
+
+</html>

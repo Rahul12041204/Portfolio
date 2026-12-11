@@ -1,0 +1,2735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d9c3a0">
+    <title>Rahul Dharjiya Workspace — Admin Studio</title>
+
+    <!-- Self-Hosted EdgeCrop Fonts -->
+    <link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/work-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/caveat-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/jetbrains-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ─── Security: Disable text selection ─── */
+        * {
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            user-select: none !important;
+        }
+
+        input,
+        textarea {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            user-select: text !important;
+        }
+    </style>
+    <script>
+        // Block right-click
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        // Block DevTools keyboard shortcuts
+        document.addEventListener('keydown', e => {
+            if (
+                e.key === 'F12' ||
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                (e.ctrlKey && e.key === 'U') ||
+                (e.ctrlKey && e.key === 'S') ||
+                (e.ctrlKey && e.key === 'A') ||
+                (e.ctrlKey && e.key === 'C')
+            ) { e.preventDefault(); e.stopPropagation(); }
+        });
+    </script>
+    <style>
+        /* ==========================================================================
+           KRAFT CRAFT ADMIN STUDIO — Matching EdgeCrop Studio UI
+           ========================================================================== */
+        :root {
+            --kraft-bg: #d9c3a0;
+            --cream-surface: #f7f0e1;
+            --cream-elevated: #fbf6ea;
+            --cream-inset: #ede1cb;
+
+            --ink-primary: #2b2a24;
+            --ink-secondary: #4a4636;
+            --ink-muted: #6b634f;
+
+            --forest-green: #2e5b3b;
+            --forest-hover: #244a2f;
+            --forest-edge: #1d3a27;
+            --forest-subtle: #e6edd9;
+            --coral-highlight: #d9593d;
+            --coral-subtle: #fae6e2;
+
+            --border-kraft-dark: #a88e62;
+            --border-kraft-light: #c9b48c;
+            --hard-shadow-1: 0 1px 3px rgba(43, 42, 36, 0.05), 0 2px 0 var(--border-kraft-dark);
+            --hard-shadow-2: 0 4px 12px rgba(43, 42, 36, 0.07), 0 3px 0 var(--border-kraft-dark);
+            --hard-shadow-3: 0 12px 28px rgba(43, 42, 36, 0.09), 0 4px 0 var(--border-kraft-dark);
+            --btn-primary-shadow: 0 3px 0 var(--forest-edge);
+
+            --radius-xs: 3px;
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 10px;
+            --radius-full: 9999px;
+
+            --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
+            --font-heading: 'Young Serif', Georgia, serif;
+            --font-hand: 'Caveat', cursive, sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
+
+            --kraft-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
+
+            /* Legacy compatibility variables */
+            --bg: var(--kraft-bg);
+            --card: var(--cream-surface);
+            --card2: var(--cream-elevated);
+            --border: var(--border-kraft-dark);
+            --accent: var(--forest-green);
+            --accent2: var(--forest-hover);
+            --accent3: var(--coral-highlight);
+            --text: var(--ink-primary);
+            --text-muted: var(--ink-muted);
+            --success: var(--forest-green);
+            --danger: var(--coral-highlight);
+            --warning: #b46b1c;
+            --input-bg: var(--cream-elevated);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            background-color: var(--kraft-bg);
+            color-scheme: light;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--kraft-bg);
+            background-image: var(--kraft-grain);
+            background-repeat: repeat;
+            color: var(--ink-primary);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, .modal-header h2, .login-logo h1 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            color: var(--ink-primary);
+        }
+
+        /* Custom Kraft Scrollbar */
+        html, body, * {
+            scrollbar-width: thin;
+            scrollbar-color: #baa077 var(--kraft-bg);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--kraft-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background-color: #baa077;
+            border-radius: 9999px;
+            border: 2px solid var(--kraft-bg);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: var(--forest-green);
+        }
+
+        /* ─── LOGIN SCREEN ─── */
+        #login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        .login-card {
+            background: var(--cream-surface);
+            border: 2px solid var(--border-kraft-dark);
+            border-radius: var(--radius-lg);
+            padding: 40px 36px;
+            width: 100%;
+            max-width: 430px;
+            box-shadow: var(--hard-shadow-3);
+            position: relative;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .login-logo .icon {
+            width: 60px;
+            height: 60px;
+            background: var(--forest-green);
+            color: #ffffff;
+            border: 2px solid var(--forest-edge);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin: 0 auto 16px;
+            box-shadow: 0 3px 0 var(--forest-edge);
+        }
+
+        .login-logo h1 {
+            font-size: 26px;
+            margin-bottom: 6px;
+        }
+
+        .login-logo p {
+            font-family: var(--font-hand);
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--forest-green);
+            background: var(--cream-elevated);
+            border: 1.5px solid var(--border-kraft-dark);
+            border-radius: var(--radius-full);
+            padding: 3px 14px;
+            display: inline-block;
+            box-shadow: 0 1px 0 var(--border-kraft-dark);
+        }
+
+        .form-field {
+            margin-bottom: 18px;
+        }
+
+        .form-field label,
+        .field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--ink-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-field input,
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--cream-elevated);
+            border: 1.5px solid var(--border-kraft-dark);
+            border-radius: var(--radius-sm);
+            color: var(--ink-primary);
+            font-size: 14px;
+            font-family: var(--font-sans);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+            outline: none;
+        }
+
+        .field textarea {
+            min-height: 96px;
+            resize: vertical;
+        }
+
+        .form-field input:focus,
+        .field input:focus,
+        .field textarea:focus {
+            border-color: var(--forest-green);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(46, 91, 59, 0.18);
+        }
+
+        .btn-primary,
+        .btn-save {
+            width: 100%;
+            padding: 12px 20px;
+            background-color: var(--forest-green);
+            border: 2px solid var(--forest-edge);
+            border-radius: var(--radius-sm);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            box-shadow: var(--btn-primary-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+        }
+
+        .btn-save {
+            width: auto;
+            padding: 11px 24px;
+        }
+
+        .btn-primary:hover:not(:disabled),
+        .btn-save:hover:not(:disabled) {
+            background-color: var(--forest-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 0 var(--forest-edge);
+        }
+
+        .btn-primary:active:not(:disabled),
+        .btn-save:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 0 0 var(--forest-edge);
+        }
+
+        .btn-primary:disabled,
+        .btn-save:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #login-error {
+            background: var(--coral-subtle);
+            border: 1.5px solid var(--coral-highlight);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #9e2d16;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        /* ─── DASHBOARD ─── */
+        #dashboard {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 260px;
+            background: var(--cream-surface);
+            border-right: 2px solid var(--border-kraft-dark);
+            box-shadow: 2px 0 0 var(--border-kraft-light);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 20px 16px;
+            border-bottom: 1.5px dashed var(--border-kraft-dark);
+        }
+
+        .admin-profile-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: var(--cream-elevated);
+            border: 1.5px solid var(--border-kraft-dark);
+            border-radius: var(--radius-md);
+            box-shadow: var(--hard-shadow-1);
+        }
+
+        .admin-avatar {
+            width: 42px;
+            height: 42px;
+            background: var(--cream-inset);
+            border: 1.5px solid var(--border-kraft-dark);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            overflow: visible;
+        }
+
+        .admin-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 36%;
+            border-radius: var(--radius-sm);
+        }
+
+        .admin-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            right: -3px;
+            width: 11px;
+            height: 11px;
+            background: var(--forest-green);
+            border: 2px solid var(--cream-elevated);
+            border-radius: 50%;
+        }
+
+        .admin-info {
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .admin-info h2 {
+            font-size: 16px;
+            color: var(--ink-primary);
+            margin-bottom: 2px;
+            white-space: nowrap;
+        }
+
+        .admin-info p {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--ink-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 16px 14px;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink-secondary);
+            margin-bottom: 6px;
+            border: 1.5px solid transparent;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+            transition: all 0.14s ease;
+        }
+
+        .nav-item:hover {
+            background: var(--cream-elevated);
+            border-color: var(--border-kraft-light);
+            color: var(--ink-primary);
+            box-shadow: 0 1px 0 var(--border-kraft-dark);
+        }
+
+        .nav-item.active {
+            background: var(--forest-green);
+            color: #ffffff;
+            border-color: var(--forest-edge);
+            box-shadow: 0 2px 0 var(--forest-edge);
+        }
+
+        .nav-item i {
+            width: 18px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .badge {
+            margin-left: auto;
+            font-family: var(--font-mono);
+            background: var(--coral-highlight);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            border: 1px solid #a93f28;
+        }
+
+        .sidebar-footer {
+            padding: 16px 14px;
+            border-top: 1.5px dashed var(--border-kraft-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-view-site {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px 14px;
+            background: var(--cream-elevated);
+            border: 1.5px solid var(--border-kraft-dark);
+            border-radius: var(--radius-sm);
+            box-shadow: 0 2px 0 var(--border-kraft-dark);
+            color: var(--forest-green);
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .btn-view-site:hover {
+            background: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 0 var(--border-kraft-dark);
+        }
+
+        .btn-logout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--coral-subtle);
+            border: 1.5px solid var(--coral-highlight);
+            border-radius: var(--radius-sm);
+            box-shadow: 0 2px 0 #a93f28;
+            color: #a93f28;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            transition: all 0.14s ease;
+        }
+
+        .btn-logout:hover {
+            background: var(--coral-highlight);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 0 #a93f28;
+        }
+
+        .btn-logout:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 #a93f28;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 36px 42px;
+            min-height: 100vh;
+            max-width: 1360px;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 30px;
+            color: var(--ink-primary);
+            margin-bottom: 4px;
+        }
+
+        .page-header p {
+            font-size: 14.5px;
+            color: var(--ink-secondary);
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 26px;
+        }
+
+        .stat-card {
+            background: var(--cream-surface);
+            border: 2px solid var(--border-kraft-dark);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--hard-shadow-1);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--hard-shadow-2);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            border: 1.5px solid var(--border-kraft-dark);
+            box-shadow: 0 2px 0 var(--border-kraft-dark);
+            flex-shrink: 0;
+        }
+
+        .stat-icon.purple {
+            background: var(--forest-subtle);
+            color: var(--forest-green);
+        }
+
+        .stat-icon.green {
+            background: #e8f0e5;
+            color: var(--forest-green);
+        }
+
+        .stat-icon.orange {
+            background: var(--coral-subtle);
+            color: var(--coral-highlight);
+        }
+
+        .stat-info h3 {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--ink-primary);
+            line-height: 1.15;
+        }
+
+        .stat-info p {
+            font-size: 13px;
+            color: var(--ink-muted);
+            margin-top: 3px;
+            font-weight: 600;
+        }
+
+        /* Section Card */
+        .section-card {
+            background: var(--cream-surface);
+            border: 2px solid var(--border-kraft-dark);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--hard-shadow-2);
+        }
+
+        .section-card-header {
+            padding: 18px 24px;
+            border-bottom: 1.5px dashed var(--border-kraft-dark);
+            background: var(--cream-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .section-card-header h2 {
+            font-size: 20px;
+            color: var(--ink-primary);
+        }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            background: var(--forest-green);
+            border: 2px solid var(--forest-edge);
+            border-radius: var(--radius-sm);
+            box-shadow: 0 2px 0 var(--forest-edge);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+        }
+
+        .btn-add:hover {
+            background: var(--forest-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 0 var(--forest-edge);
+        }
+
+        .btn-add:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 var(--forest-edge);
+        }
+
+        /* Items List */
+        .projects-list,
+        .contacts-list {
+            padding: 14px;
+        }
+
+        .project-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            background: var(--cream-elevated);
+            border: 1.5px solid var(--border-kraft-light);
+            box-shadow: 0 1px 0 var(--border-kraft-dark);
+            margin-bottom: 10px;
+            transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .project-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-item:hover {
+            border-color: var(--forest-green);
+            transform: translateY(-2px);
+            box-shadow: var(--hard-shadow-1);
+        }
+
+        .project-thumb {
+            width: 64px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            background: var(--cream-inset);
+            border: 1.5px solid var(--border-kraft-dark);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--forest-green);
+            font-size: 20px;
+            overflow: hidden;
+        }
+
+        .project-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .project-details h3 {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--ink-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .project-details p {
+            font-size: 13px;
+            color: var(--ink-secondary);
+            margin-top: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .project-tags-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            background: var(--cream-surface);
+            color: var(--forest-green);
+            border-radius: var(--radius-xs);
+            border: 1px solid var(--border-kraft-dark);
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border-kraft-dark);
+            background: var(--cream-surface);
+            box-shadow: 0 1px 0 var(--border-kraft-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--ink-secondary);
+            transition: all 0.14s ease;
+        }
+
+        .btn-icon:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-icon.edit:hover {
+            background: var(--forest-green);
+            color: #ffffff;
+            border-color: var(--forest-edge);
+        }
+
+        .btn-icon.delete:hover {
+            background: var(--coral-highlight);
+            color: #ffffff;
+            border-color: #a93f28;
+        }
+
+        .btn-icon.hide:hover,
+        .btn-icon.show:hover {
+            background: #f9edd9;
+            color: #b46b1c;
+            border-color: #b46b1c;
+        }
+
+        .project-item.is-hidden {
+            opacity: 0.62;
+            border-style: dashed;
+            border-color: #b46b1c !important;
+            background: #f9edd9;
+        }
+
+        .hidden-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f9edd9;
+            border: 1px solid #b46b1c;
+            color: #8a4f10;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: var(--radius-xs);
+            margin-top: 4px;
+        }
+
+        /* Contacts List */
+        .contact-item {
+            padding: 18px 20px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--border-kraft-dark);
+            background: var(--cream-elevated);
+            box-shadow: var(--hard-shadow-1);
+            margin-bottom: 12px;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-item.unread {
+            border-left: 5px solid var(--coral-highlight);
+            background: #fff9f6;
+        }
+
+        .unread-indicator {
+            display: inline-flex;
+            align-items: center;
+            font-family: var(--font-mono);
+            background: var(--coral-highlight);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: var(--radius-xs);
+            margin-left: 8px;
+            text-transform: uppercase;
+        }
+
+        .contact-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .contact-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            background: var(--forest-subtle);
+            border: 1.5px solid var(--forest-green);
+            color: var(--forest-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-meta h4 {
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink-primary);
+        }
+
+        .contact-meta p {
+            font-size: 13px;
+            color: var(--ink-muted);
+        }
+
+        .contact-time {
+            margin-left: auto;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--ink-secondary);
+            background: var(--cream-surface);
+            border: 1px solid var(--border-kraft-dark);
+            padding: 3px 9px;
+            border-radius: var(--radius-xs);
+        }
+
+        .contact-subject {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--forest-green);
+            margin-bottom: 8px;
+        }
+
+        .contact-message {
+            font-size: 14px;
+            color: var(--ink-primary);
+            line-height: 1.6;
+            background: var(--cream-inset);
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--forest-green);
+        }
+
+        .contact-delete {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 12px;
+        }
+
+        .btn-sm-danger {
+            padding: 7px 14px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--coral-highlight);
+            background: var(--coral-subtle);
+            color: #a93f28;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            box-shadow: 0 1px 0 #a93f28;
+            transition: all 0.14s ease;
+        }
+
+        .btn-sm-danger:hover {
+            background: var(--coral-highlight);
+            color: #ffffff;
+        }
+
+        /* Profile Form */
+        .profile-form {
+            padding: 26px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(43, 42, 36, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--cream-surface);
+            border: 2px solid var(--border-kraft-dark);
+            border-radius: var(--radius-lg);
+            padding: 28px 30px;
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.97) translateY(10px);
+            transition: transform 0.2s ease;
+            box-shadow: 0 6px 0 var(--border-kraft-dark);
+        }
+
+        .modal-overlay.open .modal {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            border-bottom: 1.5px dashed var(--border-kraft-dark);
+            padding-bottom: 14px;
+        }
+
+        .modal-header h2 {
+            font-size: 22px;
+        }
+
+        .btn-close {
+            min-width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--border-kraft-dark);
+            background: var(--cream-elevated);
+            box-shadow: 0 1px 0 var(--border-kraft-dark);
+            color: var(--ink-primary);
+            font-size: 14px;
+            font-weight: 600;
+            font-family: var(--font-sans);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.14s ease;
+        }
+
+        .btn-close:hover {
+            background: var(--coral-subtle);
+            color: var(--coral-highlight);
+            border-color: var(--coral-highlight);
+        }
+
+        .modal .field {
+            margin-bottom: 16px;
+        }
+
+        .tags-input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tags-input-row input {
+            flex: 1;
+        }
+
+        .btn-tag-add {
+            padding: 0 16px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--forest-edge);
+            background: var(--forest-green);
+            color: #ffffff;
+            box-shadow: 0 2px 0 var(--forest-edge);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-tag-add:hover {
+            background: var(--forest-hover);
+        }
+
+        .tags-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tag-chip {
+            font-family: var(--font-mono);
+            background: var(--cream-elevated);
+            border: 1.5px solid var(--border-kraft-dark);
+            color: var(--forest-green);
+            border-radius: var(--radius-xs);
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tag-chip span {
+            cursor: pointer;
+            font-size: 11px;
+            background: var(--cream-inset);
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-xs);
+            color: var(--ink-secondary);
+        }
+
+        .tag-chip span:hover {
+            background: var(--coral-highlight);
+            color: #ffffff;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 9999;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.25s ease;
+            pointer-events: none;
+            background: var(--cream-elevated);
+            border: 2px solid var(--border-kraft-dark);
+            box-shadow: 0 3px 0 var(--border-kraft-dark);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            border-color: var(--forest-green);
+            color: var(--forest-green);
+        }
+
+        .toast.error {
+            border-color: var(--coral-highlight);
+            color: var(--coral-highlight);
+        }
+
+        /* Empty & Loading */
+        .empty-state {
+            text-align: center;
+            padding: 42px 20px;
+            color: var(--ink-muted);
+        }
+
+        .empty-state i {
+            font-size: 36px;
+            margin-bottom: 10px;
+            display: block;
+            opacity: 0.55;
+            color: var(--forest-green);
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 28px;
+            color: var(--ink-muted);
+            font-size: 14px;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-kraft-light);
+            border-top-color: var(--forest-green);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 860px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                border-right: none;
+                border-bottom: 2px solid var(--border-kraft-dark);
+            }
+
+            .sidebar-nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding: 12px;
+            }
+
+            .nav-item {
+                width: auto;
+                margin-bottom: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 22px 16px;
+            }
+
+            .stats-row,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ─── LOGIN SCREEN ─── -->
+    <div id="login-screen">
+        <div class="login-card">
+            <div class="login-logo">
+                <div class="icon">💻</div>
+                <h1>Workspace Hub</h1>
+                <p>Rahul Dharjiya Portfolio</p>
+            </div>
+            <div id="login-error"></div>
+            <div class="form-field">
+                <label>Email Address</label>
+                <input type="email" id="admin-email" placeholder="Enter email" autocomplete="email">
+            </div>
+            <div class="form-field">
+                <label>Password</label>
+                <input type="password" id="admin-password" placeholder="Enter password" autocomplete="current-password">
+            </div>
+            <button class="btn-primary" id="login-btn" onclick="adminLogin()">
+                <span id="login-btn-text">Login to Dashboard</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ─── DASHBOARD ─── -->
+    <div id="dashboard">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="admin-profile-box">
+                    <div class="admin-avatar">
+                        <img src="assets/Modern Architectural Portrait with Warm Lighting.png" alt="Admin Profile">
+                    </div>
+                    <div class="admin-info">
+                        <h2>Admin Panel</h2>
+                        <p id="admin-email-display">Loading...</p>
+                    </div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" onclick="switchTab('projects')" id="tab-btn-projects">
+                    <i class="fas fa-gamepad"></i> Projects
+                </button>
+                <button class="nav-item" onclick="switchTab('education')" id="tab-btn-education">
+                    <i class="fas fa-graduation-cap"></i> Education
+                </button>
+                <button class="nav-item" onclick="switchTab('skills')" id="tab-btn-skills">
+                    <i class="fas fa-tools"></i> Skills
+                </button>
+                <button class="nav-item" onclick="switchTab('services')" id="tab-btn-services">
+                    <i class="fas fa-briefcase"></i> Services
+                </button>
+                <button class="nav-item" onclick="switchTab('profile')" id="tab-btn-profile">
+                    <i class="fas fa-user"></i> Profile
+                </button>
+                <button class="nav-item" onclick="switchTab('contacts')" id="tab-btn-contacts">
+                    <i class="fas fa-envelope"></i> Contacts
+                    <span class="badge" id="badge-contacts" style="display:none">0</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" target="_blank" class="btn-view-site">
+                    <i class="fas fa-external-link-alt"></i> View Portfolio
+                </a>
+                <button class="btn-logout" onclick="adminLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+
+            <!-- Projects Tab -->
+            <div class="tab-panel active" id="tab-projects">
+                <div class="page-header">
+                    <h1>Projects</h1>
+                    <p>Manage your portfolio projects</p>
+                </div>
+                <div class="stats-row" id="stats-row" style="display:none">
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fas fa-gamepad"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-projects">0</h3>
+                            <p>Total Projects</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fas fa-envelope"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-contacts">0</h3>
+                            <p>Messages</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fas fa-star"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-new">0</h3>
+                            <p>New Messages</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-card">
+                    <div class="section-card-header">
+                        <h2>All Projects</h2>
+                        <button class="btn-add" onclick="openProjectModal()">
+                            <i class="fas fa-plus"></i> Add Project
+                        </button>
+                    </div>
+                    <div class="projects-list" id="projects-list">
+                        <div class="loading"><span class="spinner"></span> Loading projects...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education Tab -->
+            <div class="tab-panel" id="tab-education">
+                <div class="page-header">
+                    <h1>Education</h1>
+                    <p>Manage your education history</p>
+                </div>
+                <div class="section-card">
+                    <div class="section-card-header">
+                        <h2>All Education</h2>
+                        <button class="btn-add" onclick="openEducationModal()">
+                            <i class="fas fa-plus"></i> Add Education
+                        </button>
+                    </div>
+                    <div class="projects-list" id="education-list">
+                        <div class="loading"><span class="spinner"></span> Loading education...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Tab -->
+            <div class="tab-panel" id="tab-skills">
+                <div class="page-header">
+                    <h1>Skills</h1>
+                    <p>Manage your technical and other skills</p>
+                </div>
+                <div class="section-card">
+                    <div class="section-card-header">
+                        <h2>All Skills</h2>
+                        <button class="btn-add" onclick="openSkillModal()">
+                            <i class="fas fa-plus"></i> Add Skill
+                        </button>
+                    </div>
+                    <div class="projects-list" id="skills-list">
+                        <div class="loading"><span class="spinner"></span> Loading skills...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Tab -->
+            <div class="tab-panel" id="tab-services">
+                <div class="page-header">
+                    <h1>Services</h1>
+                    <p>Manage services you offer</p>
+                </div>
+                <div class="section-card">
+                    <div class="section-card-header">
+                        <h2>All Services</h2>
+                        <button class="btn-add" onclick="openServiceModal()">
+                            <i class="fas fa-plus"></i> Add Service
+                        </button>
+                    </div>
+                    <div class="projects-list" id="services-list">
+                        <div class="loading"><span class="spinner"></span> Loading services...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Tab -->
+            <div class="tab-panel" id="tab-profile">
+                <div class="page-header">
+                    <h1>Profile</h1>
+                    <p>Update your portfolio information</p>
+                </div>
+                <div class="section-card">
+                    <div class="section-card-header">
+                        <h2>Personal Information</h2>
+                    </div>
+                    <div class="profile-form">
+                        <div class="form-row">
+                            <div class="field">
+                                <label>Full Name</label>
+                                <input type="text" id="prof-name" placeholder="Rahul Dharjiya">
+                            </div>
+                            <div class="field">
+                                <label>Job Title</label>
+                                <input type="text" id="prof-title" placeholder="Unity Game Developer">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="field">
+                                <label>Subtitle / Role</label>
+                                <input type="text" id="prof-subtitle" placeholder="Game Developer & Game Designer">
+                            </div>
+                            <div class="field">
+                                <label>Location</label>
+                                <input type="text" id="prof-location" placeholder="Surat, Gujarat, India">
+                            </div>
+                        </div>
+                        <div class="form-row full">
+                            <div class="field">
+                                <label>Hero Description</label>
+                                <textarea id="prof-hero-desc"
+                                    placeholder="Short bio shown in hero section..."></textarea>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="field">
+                                <label>Email</label>
+                                <input type="email" id="prof-email" placeholder="rahuldharjiya82@gmail.com">
+                            </div>
+                            <div class="field">
+                                <label>Phone</label>
+                                <input type="text" id="prof-phone" placeholder="+91 8160465287">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="field">
+                                <label>GitHub URL</label>
+                                <input type="url" id="prof-github" placeholder="https://github.com/Rahul12041204">
+                            </div>
+                            <div class="field">
+                                <label>LinkedIn URL</label>
+                                <input type="url" id="prof-linkedin" placeholder="https://linkedin.com/in/...">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="field">
+                                <label>Profile Image URL</label>
+                                <input type="text" id="prof-img" placeholder="assets/Modern Architectural Portrait with Warm Lighting.png">
+                            </div>
+                            <div class="field">
+                                <label>Instagram URL</label>
+                                <input type="url" id="prof-instagram" placeholder="https://instagram.com/...">
+                            </div>
+                        </div>
+                        <div class="form-row full">
+                            <div class="field">
+                                <label>Footer Bio / Short About</label>
+                                <textarea id="prof-footer-bio"
+                                    placeholder="Short description shown in the footer..."></textarea>
+                            </div>
+                        </div>
+                        <button class="btn-save" onclick="saveProfile()">
+                            <i class="fas fa-save"></i> &nbsp;Save Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contacts Tab -->
+            <div class="tab-panel" id="tab-contacts">
+                <div class="page-header">
+                    <h1>Contact Messages</h1>
+                    <p>Messages received from your portfolio</p>
+                </div>
+                <div class="section-card">
+                    <div class="section-card-header">
+                        <h2>All Messages</h2>
+                    </div>
+                    <div class="contacts-list" id="contacts-list">
+                        <div class="loading"><span class="spinner"></span> Loading messages...</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ─── ADD / EDIT PROJECT MODAL ─── -->
+    <div class="modal-overlay" id="project-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Project</h2>
+                <button class="btn-close" onclick="closeProjectModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="field">
+                <label>Project Title *</label>
+                <input type="text" id="proj-title-input" placeholder="My Awesome Game">
+            </div>
+            <div class="field">
+                <label>Description *</label>
+                <textarea id="proj-desc-input" placeholder="Short description of the project..."
+                    style="min-height:80px"></textarea>
+            </div>
+            <div class="field">
+                <label>Image URL</label>
+                <input type="url" id="proj-img-input" placeholder="https://... (or leave blank for icon)">
+            </div>
+            <div class="field">
+                <label>Project Link (Google Drive / Play Store / etc.)</label>
+                <input type="url" id="proj-link-input" placeholder="https://...">
+            </div>
+            <div class="field">
+                <label>Tags (e.g. Unity, C#, 2D)</label>
+                <div class="tags-input-row">
+                    <input type="text" id="proj-tag-input" placeholder="Add a tag"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();addTag()}">
+                    <button class="btn-tag-add" onclick="addTag()"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="tags-preview" id="tags-preview"></div>
+            </div>
+            <div class="field">
+                <label>Display Order (lower = first)</label>
+                <input type="number" id="proj-order-input" placeholder="1" value="1">
+            </div>
+            <div style="display:flex; gap:12px; margin-top:24px;">
+                <button class="btn-save" style="flex:1" onclick="saveProject()">
+                    <i class="fas fa-save"></i> &nbsp;<span id="modal-save-text">Add Project</span>
+                </button>
+                <button class="btn-close" style="width:auto;padding:0 20px"
+                    onclick="closeProjectModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── ADD / EDIT EDUCATION MODAL ─── -->
+    <div class="modal-overlay" id="education-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title-education">Add Education</h2>
+                <button class="btn-close" onclick="closeEducationModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="field">
+                <label>Degree / Certificate *</label>
+                <input type="text" id="edu-degree-input" placeholder="Bachelor of Science in Information Technology (B.Sc. IT)">
+            </div>
+            <div class="field">
+                <label>Institute *</label>
+                <input type="text" id="edu-institute-input" placeholder="Vidhyadeep University, Surat">
+            </div>
+            <div class="field">
+                <label>Year / Duration *</label>
+                <input type="text" id="edu-year-input" placeholder="2023 – Present (3rd Year)">
+            </div>
+            <div class="field">
+                <label>Board / University</label>
+                <input type="text" id="edu-board-input" placeholder="Vidhyadeep University">
+            </div>
+            <div class="field">
+                <label>Location</label>
+                <input type="text" id="edu-location-input" placeholder="Surat, Gujarat, India">
+            </div>
+            <div class="field">
+                <label>Image URL</label>
+                <input type="url" id="edu-img-input" placeholder="assets/bca-college.jpg">
+            </div>
+            <div class="field">
+                <label>Display Order (lower = first)</label>
+                <input type="number" id="edu-order-input" placeholder="1" value="1">
+            </div>
+            <div style="display:flex; gap:12px; margin-top:24px;">
+                <button class="btn-save" style="flex:1" onclick="saveEducation()">
+                    <i class="fas fa-save"></i> &nbsp;<span id="modal-save-text-education">Add Education</span>
+                </button>
+                <button class="btn-close" style="width:auto;padding:0 20px"
+                    onclick="closeEducationModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── ADD / EDIT SKILL MODAL ─── -->
+    <div class="modal-overlay" id="skill-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title-skill">Add Skill</h2>
+                <button class="btn-close" onclick="closeSkillModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="field">
+                <label>Category *</label>
+                <input type="text" id="skill-category-input" placeholder="Game Development">
+            </div>
+            <div class="field">
+                <label>Skill Name *</label>
+                <input type="text" id="skill-name-input" placeholder="Unity">
+            </div>
+            <div class="field">
+                <label>Icon Class (Bootstrap/FontAwesome)</label>
+                <input type="text" id="skill-icon-input" placeholder="bi-unity">
+            </div>
+            <div class="field">
+                <label>Display Order (lower = first)</label>
+                <input type="number" id="skill-order-input" placeholder="1" value="1">
+            </div>
+            <div style="display:flex; gap:12px; margin-top:24px;">
+                <button class="btn-save" style="flex:1" onclick="saveSkill()">
+                    <i class="fas fa-save"></i> &nbsp;<span id="modal-save-text-skill">Add Skill</span>
+                </button>
+                <button class="btn-close" style="width:auto;padding:0 20px" onclick="closeSkillModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── ADD / EDIT SERVICE MODAL ─── -->
+    <div class="modal-overlay" id="service-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title-service">Add Service</h2>
+                <button class="btn-close" onclick="closeServiceModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="field">
+                <label>Title *</label>
+                <input type="text" id="srv-title-input" placeholder="Mobile Game Development">
+            </div>
+            <div class="field">
+                <label>Description *</label>
+                <textarea id="srv-desc-input" placeholder="Building immersive..." style="min-height:80px"></textarea>
+            </div>
+            <div class="field">
+                <label>Icon Class</label>
+                <input type="text" id="srv-icon-input" placeholder="fas fa-gamepad">
+            </div>
+            <div class="field">
+                <label>Features (Press Enter to add)</label>
+                <div class="tags-input-row">
+                    <input type="text" id="srv-feature-input" placeholder="Add a feature"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault();addServiceFeature()}">
+                    <button class="btn-tag-add" onclick="addServiceFeature()"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="tags-preview" id="srv-features-preview"></div>
+            </div>
+            <div class="field">
+                <label>Display Order (lower = first)</label>
+                <input type="number" id="srv-order-input" placeholder="1" value="1">
+            </div>
+            <div style="display:flex; gap:12px; margin-top:24px;">
+                <button class="btn-save" style="flex:1" onclick="saveService()">
+                    <i class="fas fa-save"></i> &nbsp;<span id="modal-save-text-service">Add Service</span>
+                </button>
+                <button class="btn-close" style="width:auto;padding:0 20px"
+                    onclick="closeServiceModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ─── SCRIPTS ─── -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged,
+            setPersistence,
+            inMemoryPersistence
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import {
+            getFirestore,
+            collection, getDocs, addDoc, updateDoc, deleteDoc,
+            doc, setDoc, getDoc, query, orderBy, serverTimestamp, writeBatch
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDabsQMokDNIrc2m5AO_Mb8MnrktDIQ5_Q",
+            authDomain: "portfolio-data-3f28f.firebaseapp.com",
+            projectId: "portfolio-data-3f28f",
+            storageBucket: "portfolio-data-3f28f.firebasestorage.app",
+            messagingSenderId: "617041527384",
+            appId: "1:617041527384:web:47b6c8b6287ec69666802d",
+            measurementId: "G-7YPZRF8JGG"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Set persistence to MEMORY so it NEVER Remembers login state across refreshes or tab closures
+        setPersistence(auth, inMemoryPersistence).catch(console.error);
+
+        // ─── State ───
+        let currentProjects = [];
+        let editingProjectId = null;
+        let currentTags = [];
+
+        let currentEducation = [];
+        let editingEduId = null;
+
+        let currentSkills = [];
+        let editingSkillId = null;
+
+        let currentServices = [];
+        let editingServiceId = null;
+        let currentServiceFeatures = [];
+
+        // ── Default Projects for Seeding ──
+        const BASE = 'assets/webp/';
+        const DEFAULT_PROJECTS = [
+            {
+                order: 1,
+                title: 'Save The Dog',
+                description: 'A fun physics-based puzzle where you draw a shield to protect the dog from a swarm of angry bees! Test your timing, logic, and quick thinking as each level introduces new challenges and traps. Perfect for hyper-casual players who love clever mechanics with a simple twist.',
+                imageUrl: BASE + 'SaveTheDog.webp',
+                link: '',
+                tags: ['Unity', 'C#', '2D', 'Puzzle', 'Logic Game', 'SaveTheDog']
+            },
+            {
+                order: 2,
+                title: 'Solitaire Offline Card Game',
+                description: 'Players begin with a shuffled deck and aim to stack cards in ascending order by suit — just like classic solitaire. Featuring intuitive drag-and-drop controls, undo options, and unlimited reshuffling, the game delivers a smooth, relaxing experience for both casual players and card game lovers. Built for offline play.',
+                imageUrl: BASE + 'SolitaireOffline.webp',
+                link: 'https://drive.google.com/file/d/1togNlk8qDZTKhkn0SsS3zfJ4_PZfRd9F/view?usp=sharing',
+                tags: ['Unity', 'C#', '2D', 'Card Game', 'Classic', 'Solitaire', 'Offline Game']
+            },
+            {
+                order: 3,
+                title: 'Find Difference & Solve The Puzzle',
+                description: 'Sharpen your eyes and spot the smallest visual changes across 300+ unique levels! Find hidden differences, solve visual brain teasers, and beat the clock. Integrated with hints, zoom, and leaderboards for a complete puzzle-solving experience.',
+                imageUrl: BASE + 'FindDifferences.webp',
+                link: 'https://drive.google.com/file/d/1jybXEoeW1dRu5K7HR0NQAyaVauwosCUW/view?usp=sharing',
+                tags: ['Unity', 'C#', '2D', 'Puzzle', 'Find The Differences', 'Brain Teaser']
+            },
+            {
+                order: 4,
+                title: 'Short The Ball - Puzzle Game',
+                description: 'A fun and addictive color-sorting puzzle game where you organize balls into tubes based on color. Test your logic and strategy skills with hundreds of levels that increase in difficulty. Easy to play, challenging to master!',
+                imageUrl: BASE + 'ShortTheBall.webp',
+                link: '',
+                tags: ['Unity', 'C#', '3D', 'Puzzle', 'Logic', 'Shorting Game']
+            },
+            {
+                order: 5,
+                title: 'Castle Dodge: Survival Run',
+                description: 'A fast-paced 2D mobile survival arcade game where players dodge falling rocks and missiles while collecting coins to survive as long as possible. Featuring a heart-based health system, score tracking, particle effects, and ad-integrated gameplay, set in a vibrant fantasy castle environment.',
+                imageUrl: BASE + 'CastleDodgeSurvivalRun.webp',
+                link: 'https://drive.google.com/file/d/1ldkRodQzmNptY88l3iSKajYypS_xcbZ9/view?usp=sharing',
+                tags: ['Unity', 'C#', '2D', 'Survival', 'Castle Dodge', 'Run Game', 'Ad Integrated']
+            },
+            {
+                order: 6,
+                title: 'Samurai Combat Arena',
+                description: 'A 3D mobile combat fighting game inspired by Feudal Japan, featuring an intense one-on-one battle between Yasuke and Oda. Players use Punch, Kick, Heavy Attack, Pushback, Block, Roll, Jump, Run, and combo attacks, enhanced with particle effects, hit flashes, and damage feedback. A complete round-based system with health and stamina bars.',
+                imageUrl: BASE + 'SamuraiCombatArena.webp',
+                link: 'https://drive.google.com/file/d/1WsryAt5Hq6Yl4YKHQ2qnYnbgZ0yJXlPY/view?usp=sharing',
+                tags: ['Unity', 'C#', 'Unity 3D', 'Combat', 'Samurai Game', 'Action RPG', 'Melee Fighting']
+            }
+        ];
+
+        async function seedDefaultProjects() {
+            for (const p of DEFAULT_PROJECTS) {
+                await addDoc(collection(db, 'projects'), p);
+            }
+        }
+
+        // ─── Auto-logout (2 min inactivity) ───
+        const INACTIVITY_LIMIT = 2 * 60 * 1000; // 2 minutes
+        const WARN_BEFORE = 30 * 1000;           // warn 30s before logout
+        let inactivityTimer = null;
+        let warnTimer = null;
+        let isLoggedIn = false;
+
+        function resetInactivityTimer() {
+            if (!isLoggedIn) return;
+            clearTimeout(inactivityTimer);
+            clearTimeout(warnTimer);
+            // 30-second warning
+            warnTimer = setTimeout(() => {
+                showToast('⚠️ Inactive! Auto-logout in 30 seconds...', 'error');
+            }, INACTIVITY_LIMIT - WARN_BEFORE);
+            // Actual logout
+            inactivityTimer = setTimeout(async () => {
+                showToast('Session expired. Logging out...', 'error');
+                await new Promise(r => setTimeout(r, 1500));
+                await signOut(auth);
+            }, INACTIVITY_LIMIT);
+        }
+
+        // Track user activity
+        ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'].forEach(evt => {
+            document.addEventListener(evt, resetInactivityTimer, { passive: true });
+        });
+
+        // Track tab visibility — reset timer when user returns to tab
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && isLoggedIn) {
+                // User came back to admin tab — reset the 2 min timer
+                resetInactivityTimer();
+            }
+            // When tab goes to background: timer keeps running!
+            // If 2 min pass without returning, logout will fire automatically.
+        });
+
+        // ─── Auth State ───
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                isLoggedIn = true;
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('dashboard').style.display = 'flex';
+                document.getElementById('admin-email-display').textContent = user.email;
+                loadProjects();
+                loadEducation();
+                loadSkills();
+                loadServices();
+                loadProfile();
+                loadContacts();
+                document.getElementById('stats-row').style.display = 'grid';
+                resetInactivityTimer();
+            } else {
+                isLoggedIn = false;
+                clearTimeout(inactivityTimer);
+                clearTimeout(warnTimer);
+                document.getElementById('login-screen').style.display = 'flex';
+                document.getElementById('dashboard').style.display = 'none';
+            }
+        });
+
+        // ─── Login ───
+        window.adminLogin = async function () {
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+            const errEl = document.getElementById('login-error');
+            const btn = document.getElementById('login-btn');
+            const btnText = document.getElementById('login-btn-text');
+
+            if (!email || !password) { showLoginError('Please enter email and password.'); return; }
+
+            btn.disabled = true;
+            btnText.innerHTML = '<span class="spinner"></span> Logging in...';
+            errEl.style.display = 'none';
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (e) {
+                console.error("Firebase Login Error:", e);
+                let msg = 'Invalid email or password. Please try again.';
+                if (e.code === 'auth/invalid-credential') msg = 'Invalid email or password.';
+                else if (e.code === 'auth/user-not-found') msg = 'User not found in Firebase Authentication.';
+                else if (e.code === 'auth/wrong-password') msg = 'Incorrect password.';
+                else if (e.code === 'auth/too-many-requests') msg = 'Too many attempts. Please try again later.';
+                else if (e.message) msg = e.message;
+                showLoginError(msg);
+                btn.disabled = false;
+                btnText.textContent = 'Login to Dashboard';
+            }
+        };
+
+        function showLoginError(msg) {
+            const el = document.getElementById('login-error');
+            el.textContent = msg;
+            el.style.display = 'block';
+        }
+
+        const loginBtn = document.getElementById('login-btn');
+        if (loginBtn) {
+            loginBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.adminLogin();
+            });
+        }
+
+        // Enter key login
+        document.getElementById('admin-password').addEventListener('keydown', e => {
+            if (e.key === 'Enter') adminLogin();
+        });
+
+        // ─── Logout ───
+        window.adminLogout = async function () {
+            await signOut(auth);
+        };
+
+        // ─── Tab Switch ───
+        window.switchTab = function (tab) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.getElementById('tab-btn-' + tab).classList.add('active');
+
+            if (tab === 'contacts') {
+                loadContacts(true);
+            }
+        };
+
+        // ─── PROJECTS ───
+        async function loadProjects() {
+            const list = document.getElementById('projects-list');
+            try {
+                const q = query(collection(db, 'projects'), orderBy('order'));
+                const snap = await getDocs(q);
+
+                if (snap.empty) {
+                    // Seed defaults if Firestore is empty
+                    await seedDefaultProjects();
+                    return loadProjects();
+                }
+
+                currentProjects = [];
+                snap.forEach(d => currentProjects.push({ id: d.id, ...d.data() }));
+                renderProjects();
+                const visibleCount = currentProjects.filter(p => !p.hidden).length;
+                const hiddenCount = currentProjects.filter(p => p.hidden).length;
+                document.getElementById('stat-projects').textContent = currentProjects.length
+                    + (hiddenCount > 0 ? ` (${hiddenCount} hidden)` : '');
+            } catch (e) {
+                list.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Failed to load projects. Check Firestore rules.</p></div>`;
+            }
+        }
+
+        function renderProjects() {
+            const list = document.getElementById('projects-list');
+            if (currentProjects.length === 0) {
+                list.innerHTML = `<div class="empty-state"><i class="fas fa-gamepad"></i><p>No projects yet. Click "Add Project" to get started.</p></div>`;
+                return;
+            }
+            list.innerHTML = currentProjects.map(p => `
+            <div class="project-item${p.hidden ? ' is-hidden' : ''}">
+                <div class="project-thumb">
+                    ${p.imageUrl ? `<img src="${p.imageUrl}" alt="${p.title}" onerror="this.parentElement.innerHTML='<i class=\\'fas fa-gamepad\\'></i>'">` : '<i class="fas fa-gamepad"></i>'}
+                </div>
+                <div class="project-details">
+                    <h3>${p.title}</h3>
+                    <p>${p.description}</p>
+                    <div class="project-tags-row">
+                        ${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+                        ${p.hidden ? `<span class="hidden-badge"><i class="fas fa-eye-slash"></i> Hidden from Portfolio</span>` : ''}
+                    </div>
+                </div>
+                <div class="project-actions">
+                    <button class="btn-icon ${p.hidden ? 'show' : 'hide'}" title="${p.hidden ? 'Show in Portfolio' : 'Hide from Portfolio'}" onclick="toggleProjectVisibility('${p.id}', ${p.hidden ? 'true' : 'false'})">
+                        <i class="fas fa-eye${p.hidden ? '' : '-slash'}"></i>
+                    </button>
+                    <button class="btn-icon edit" title="Edit" onclick="openEditProject('${p.id}')"><i class="fas fa-edit"></i></button>
+                    <button class="btn-icon delete" title="Delete" onclick="deleteProject('${p.id}', '${p.title}')"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+        `).join('');
+        }
+
+        window.openProjectModal = function () {
+            editingProjectId = null;
+            currentTags = [];
+            document.getElementById('modal-title').textContent = 'Add New Project';
+            document.getElementById('modal-save-text').textContent = 'Add Project';
+            document.getElementById('proj-title-input').value = '';
+            document.getElementById('proj-desc-input').value = '';
+            document.getElementById('proj-img-input').value = '';
+            document.getElementById('proj-link-input').value = '';
+            document.getElementById('proj-order-input').value = currentProjects.length + 1;
+            document.getElementById('proj-tag-input').value = '';
+            renderTags();
+            document.getElementById('project-modal').classList.add('open');
+        };
+
+        window.openEditProject = function (id) {
+            const p = currentProjects.find(x => x.id === id);
+            if (!p) return;
+            editingProjectId = id;
+            currentTags = [...(p.tags || [])];
+            document.getElementById('modal-title').textContent = 'Edit Project';
+            document.getElementById('modal-save-text').textContent = 'Save Changes';
+            document.getElementById('proj-title-input').value = p.title || '';
+            document.getElementById('proj-desc-input').value = p.description || '';
+            document.getElementById('proj-img-input').value = p.imageUrl || '';
+            document.getElementById('proj-link-input').value = p.link || '';
+            document.getElementById('proj-order-input').value = p.order || 1;
+            renderTags();
+            document.getElementById('project-modal').classList.add('open');
+        };
+
+        window.closeProjectModal = function () {
+            document.getElementById('project-modal').classList.remove('open');
+        };
+
+        window.addTag = function () {
+            const input = document.getElementById('proj-tag-input');
+            const val = input.value.trim();
+            if (val && !currentTags.includes(val)) {
+                currentTags.push(val);
+                renderTags();
+            }
+            input.value = '';
+            input.focus();
+        };
+
+        function renderTags() {
+            document.getElementById('tags-preview').innerHTML = currentTags.map((t, i) => `
+            <span class="tag-chip">${t} <span onclick="removeTag(${i})">✕</span></span>
+        `).join('');
+        }
+
+        window.removeTag = function (i) {
+            currentTags.splice(i, 1);
+            renderTags();
+        };
+
+        window.saveProject = async function () {
+            const title = document.getElementById('proj-title-input').value.trim();
+            const desc = document.getElementById('proj-desc-input').value.trim();
+            if (!title || !desc) { showToast('Title and description are required.', 'error'); return; }
+
+            const newOrder = parseInt(document.getElementById('proj-order-input').value) || 1;
+
+            const data = {
+                title,
+                description: desc,
+                imageUrl: document.getElementById('proj-img-input').value.trim(),
+                link: document.getElementById('proj-link-input').value.trim(),
+                tags: currentTags,
+                order: newOrder,
+            };
+
+            try {
+                // ── Find projects that need to be shifted ──
+                // For new project: shift all projects with order >= newOrder
+                // For edit: shift all projects with order >= newOrder, excluding the one being edited
+                const toShift = currentProjects.filter(p => {
+                    if (editingProjectId && p.id === editingProjectId) return false;
+                    return p.order >= newOrder;
+                });
+
+                if (toShift.length > 0) {
+                    // Use batch to update all conflicting projects' order +1
+                    const batch = writeBatch(db);
+                    toShift.forEach(p => {
+                        batch.update(doc(db, 'projects', p.id), { order: p.order + 1 });
+                    });
+                    await batch.commit();
+                }
+
+                if (editingProjectId) {
+                    await updateDoc(doc(db, 'projects', editingProjectId), data);
+                    showToast('Project updated!', 'success');
+                } else {
+                    await addDoc(collection(db, 'projects'), data);
+                    showToast('Project added!', 'success');
+                }
+                closeProjectModal();
+                loadProjects();
+            } catch (e) {
+                console.error(e);
+                showToast('Error saving project.', 'error');
+            }
+        };
+
+        window.deleteProject = async function (id, title) {
+            if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
+            try {
+                await deleteDoc(doc(db, 'projects', id));
+                showToast('Project deleted.', 'success');
+                loadProjects();
+            } catch (e) {
+                showToast('Error deleting project.', 'error');
+            }
+        };
+
+        // ─── HIDE / SHOW PROJECT ───
+        window.toggleProjectVisibility = async function (id, isCurrentlyHidden) {
+            const newHidden = !isCurrentlyHidden;
+            try {
+                await updateDoc(doc(db, 'projects', id), { hidden: newHidden });
+                showToast(
+                    newHidden ? '👁️ Project hidden from portfolio.' : '✅ Project is now visible in portfolio.',
+                    newHidden ? 'error' : 'success'
+                );
+                loadProjects();
+            } catch (e) {
+                console.error(e);
+                showToast('Error updating project visibility.', 'error');
+            }
+        };
+
+        // ─── EDUCATION ───
+        const SEED_EDUCATION = [
+            { order: 1, degree: 'Bachelor of Science in Information Technology (B.Sc. IT)', institute: 'Vidhyadeep University, Surat', year: '2024 – Present (Sem 5)', boardOrUniv: 'Vidhyadeep University', location: 'Surat, Gujarat, India', imageUrl: 'assets/vidhyadeep-university.png' },
+            { order: 2, degree: 'Higher Secondary School (HSC)', institute: 'Hariom Vidhyabhavan', year: '2023 – 2024', boardOrUniv: 'Gujarat Secondary and Higher Secondary Education Board', location: 'Surat, Gujarat, India', imageUrl: 'assets/hsc-school.jpg' }
+        ];
+        const SEED_SKILLS = [
+            { order: 1, category: 'Game Development', name: 'Unity', icon: 'bi-unity' },
+            { order: 2, category: 'Game Development', name: 'C++', icon: 'bi-code-slash' },
+            { order: 3, category: 'Game Development', name: 'C#', icon: 'bi-code-slash' },
+            { order: 4, category: 'Game Development', name: 'Game Design', icon: 'bi-controller' },
+            { order: 5, category: 'Game Development', name: '3D Modeling', icon: 'bi-box' },
+            { order: 7, category: 'Other Skills', name: 'GitHub', icon: 'bi-git' },
+            { order: 8, category: 'Other Skills', name: 'PlayConsole', icon: 'bi-google-play' },
+            { order: 9, category: 'Other Skills', name: 'UI/UX Design', icon: 'bi-palette' },
+            { order: 11, category: 'Other Skills', name: 'Game Performance Optimization', icon: 'bi-speedometer2' }
+        ];
+        const SEED_SERVICES = [
+            { order: 1, title: 'Mobile Game Development', description: 'Building immersive and performance-optimized mobile games for Android and iOS platforms using Unity. Focused on responsive controls, fluid gameplay, and modern design aesthetics..', icon: 'fas fa-gamepad', features: ['Working With Android & iOS', 'Touch & Gesture Controls', 'Performance Optimization'] },
+            { order: 2, title: 'Game Programming', description: 'Structured and scalable code for 2D/3D games using Unity and C#. I specialize in building engaging gameplay systems, AI, and interaction logic tailored for different genres..', icon: 'fas fa-code', features: ['Custom Game Controllers', 'Gameplay Logic Machanics', 'Smart AI & Behavior Trees'] },
+            { order: 3, title: 'UI/UX Design', description: 'Creating player-friendly interfaces that feel natural and enhance gameplay experience. I design clean HUDs, menus, and visual feedback that guide the player intuitively.', icon: 'fas fa-palette', features: ['Minimal & Interactive Menus', 'Animation & Transitions', 'In-Game HUD & Popups'] },
+            { order: 4, title: 'Bug Fixing & Optimization', description: 'Enhancing performance through efficient memory use, reduced load times, and frame-rate smoothing. Also skilled in identifying and fixing logic, runtime, and build errors.', icon: 'fas fa-tools', features: ['Memory Management', 'FPS Improvement Techniques', 'Crash & Error Resolution'] }
+        ];
+
+        async function seedIfEmpty(collectionName, seedData) {
+            const snap = await getDocs(query(collection(db, collectionName), orderBy('order')));
+            if (snap.empty) {
+                for (const item of seedData) {
+                    await addDoc(collection(db, collectionName), item);
+                }
+                return true; // was seeded
+            }
+            return false;
+        }
+
+        async function loadEducation() {
+            const list = document.getElementById('education-list');
+            try {
+                const seeded = await seedIfEmpty('education', SEED_EDUCATION);
+                const q = query(collection(db, 'education'), orderBy('order'));
+                const snap = await getDocs(q);
+                currentEducation = [];
+                snap.forEach(d => {
+                    let item = { id: d.id, ...d.data() };
+                    if (item.order === 1 || /BCA|Bhagwan Mahaveer|Vidhyadeep/i.test(item.degree) || /Bhagwan Mahaveer|Vidhyadeep/i.test(item.institute)) {
+                        item.degree = 'Bachelor of Science in Information Technology (B.Sc. IT)';
+                        item.institute = 'Vidhyadeep University, Surat';
+                        item.year = '2024 – Present (Sem 5)';
+                        item.boardOrUniv = 'Vidhyadeep University';
+                        item.location = 'Surat, Gujarat, India';
+                        item.imageUrl = 'assets/vidhyadeep-university.png';
+                        updateDoc(doc(db, 'education', d.id), {
+                            degree: item.degree,
+                            institute: item.institute,
+                            year: item.year,
+                            boardOrUniv: item.boardOrUniv,
+                            location: item.location,
+                            imageUrl: item.imageUrl
+                        }).catch(console.warn);
+                    }
+                    if (item.order === 2 || /HSC|Secondary/i.test(item.degree) || /Carp Impex|Hariom/i.test(item.institute)) {
+                        item.degree = 'Higher Secondary School (HSC)';
+                        item.institute = 'Hariom Vidhyabhavan';
+                        item.year = '2023 – 2024';
+                        item.boardOrUniv = 'Gujarat Secondary and Higher Secondary Education Board';
+                        item.location = 'Surat, Gujarat, India';
+                        item.imageUrl = 'assets/hsc-school.jpg';
+                        updateDoc(doc(db, 'education', d.id), {
+                            degree: item.degree,
+                            institute: item.institute,
+                            year: item.year,
+                            boardOrUniv: item.boardOrUniv,
+                            location: item.location,
+                            imageUrl: item.imageUrl
+                        }).catch(console.warn);
+                    }
+                    currentEducation.push(item);
+                });
+                renderEducation();
+                if (seeded) showToast('Education data seeded to Firebase! 🎉', 'success');
+            } catch (e) {
+                list.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Failed to load education.</p></div>`;
+            }
+        }
+
+        function renderEducation() {
+            const list = document.getElementById('education-list');
+            if (currentEducation.length === 0) {
+                list.innerHTML = `<div class="empty-state"><i class="fas fa-graduation-cap"></i><p>No education entries yet.</p></div>`;
+                return;
+            }
+            list.innerHTML = currentEducation.map(e => `
+            <div class="project-item">
+                <div class="project-thumb">
+                    ${e.imageUrl ? `<img src="${e.imageUrl}" alt="${e.degree}">` : '<i class="fas fa-graduation-cap"></i>'}
+                </div>
+                <div class="project-details">
+                    <h3>${e.degree}</h3>
+                    <p>${e.institute} | ${e.year}</p>
+                </div>
+                <div class="project-actions">
+                    <button class="btn-icon edit" title="Edit" onclick="openEditEducation('${e.id}')"><i class="fas fa-edit"></i></button>
+                    <button class="btn-icon delete" title="Delete" onclick="deleteEducation('${e.id}', '${e.degree.replace(/'/g, "\\'")}')"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+            `).join('');
+        }
+
+        window.openEducationModal = function () {
+            editingEduId = null;
+            document.getElementById('modal-title-education').textContent = 'Add Education';
+            document.getElementById('modal-save-text-education').textContent = 'Add Education';
+            document.getElementById('edu-degree-input').value = '';
+            document.getElementById('edu-institute-input').value = '';
+            document.getElementById('edu-year-input').value = '';
+            document.getElementById('edu-board-input').value = '';
+            document.getElementById('edu-location-input').value = '';
+            document.getElementById('edu-img-input').value = '';
+            document.getElementById('edu-order-input').value = currentEducation.length + 1;
+            document.getElementById('education-modal').classList.add('open');
+        };
+
+        window.openEditEducation = function (id) {
+            const e = currentEducation.find(x => x.id === id);
+            if (!e) return;
+            editingEduId = id;
+            document.getElementById('modal-title-education').textContent = 'Edit Education';
+            document.getElementById('modal-save-text-education').textContent = 'Save Changes';
+            document.getElementById('edu-degree-input').value = e.degree || '';
+            document.getElementById('edu-institute-input').value = e.institute || '';
+            document.getElementById('edu-year-input').value = e.year || '';
+            document.getElementById('edu-board-input').value = e.boardOrUniv || '';
+            document.getElementById('edu-location-input').value = e.location || '';
+            document.getElementById('edu-img-input').value = e.imageUrl || '';
+            document.getElementById('edu-order-input').value = e.order || 1;
+            document.getElementById('education-modal').classList.add('open');
+        };
+
+        window.closeEducationModal = function () {
+            document.getElementById('education-modal').classList.remove('open');
+        };
+
+        window.saveEducation = async function () {
+            const degree = document.getElementById('edu-degree-input').value.trim();
+            const institute = document.getElementById('edu-institute-input').value.trim();
+            const year = document.getElementById('edu-year-input').value.trim();
+
+            if (!degree || !institute || !year) {
+                showToast('Degree, Institute, and Year are required.', 'error');
+                return;
+            }
+
+            const data = {
+                degree,
+                institute,
+                year,
+                boardOrUniv: document.getElementById('edu-board-input').value.trim(),
+                location: document.getElementById('edu-location-input').value.trim(),
+                imageUrl: document.getElementById('edu-img-input').value.trim(),
+                order: parseInt(document.getElementById('edu-order-input').value) || 1,
+            };
+
+            try {
+                if (editingEduId) {
+                    await updateDoc(doc(db, 'education', editingEduId), data);
+                    showToast('Education updated!', 'success');
+                } else {
+                    await addDoc(collection(db, 'education'), data);
+                    showToast('Education added!', 'success');
+                }
+                closeEducationModal();
+                loadEducation();
+            } catch (err) {
+                showToast('Error saving education.', 'error');
+            }
+        };
+
+        window.deleteEducation = async function (id, title) {
+            if (!confirm(`Delete "${title}"?`)) return;
+            try {
+                await deleteDoc(doc(db, 'education', id));
+                showToast('Education deleted.', 'success');
+                loadEducation();
+            } catch (e) {
+                showToast('Error deleting education.', 'error');
+            }
+        };
+
+        // ─── SKILLS ───
+        async function loadSkills() {
+            const list = document.getElementById('skills-list');
+            try {
+                const seeded = await seedIfEmpty('skills', SEED_SKILLS);
+                const q = query(collection(db, 'skills'), orderBy('order'));
+                const snap = await getDocs(q);
+                currentSkills = [];
+                snap.forEach(d => {
+                    const skillName = d.data().name;
+                    if (skillName === 'Multiplayer' || skillName === 'Photon/Mirror Networking') {
+                        deleteDoc(doc(db, 'skills', d.id)).catch(console.warn);
+                    } else {
+                        currentSkills.push({ id: d.id, ...d.data() });
+                    }
+                });
+                renderSkills();
+                if (seeded) showToast('Skills data seeded to Firebase! 🎉', 'success');
+            } catch (e) {
+                list.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Failed to load skills.</p></div>`;
+            }
+        }
+
+        function renderSkills() {
+            const list = document.getElementById('skills-list');
+            if (currentSkills.length === 0) {
+                list.innerHTML = `<div class="empty-state"><i class="fas fa-tools"></i><p>No skills entries yet.</p></div>`;
+                return;
+            }
+            list.innerHTML = currentSkills.map(s => `
+            <div class="project-item">
+                <div class="project-thumb">
+                    <i class="bi ${s.icon || 'bi-star'}"></i>
+                </div>
+                <div class="project-details">
+                    <h3>${s.name}</h3>
+                    <p>${s.category}</p>
+                </div>
+                <div class="project-actions">
+                    <button class="btn-icon edit" title="Edit" onclick="openEditSkill('${s.id}')"><i class="fas fa-edit"></i></button>
+                    <button class="btn-icon delete" title="Delete" onclick="deleteSkill('${s.id}', '${s.name.replace(/'/g, "\\'")}')"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+            `).join('');
+        }
+
+        window.openSkillModal = function () {
+            editingSkillId = null;
+            document.getElementById('modal-title-skill').textContent = 'Add Skill';
+            document.getElementById('modal-save-text-skill').textContent = 'Add Skill';
+            document.getElementById('skill-category-input').value = '';
+            document.getElementById('skill-name-input').value = '';
+            document.getElementById('skill-icon-input').value = '';
+            document.getElementById('skill-order-input').value = currentSkills.length + 1;
+            document.getElementById('skill-modal').classList.add('open');
+        };
+
+        window.openEditSkill = function (id) {
+            const s = currentSkills.find(x => x.id === id);
+            if (!s) return;
+            editingSkillId = id;
+            document.getElementById('modal-title-skill').textContent = 'Edit Skill';
+            document.getElementById('modal-save-text-skill').textContent = 'Save Changes';
+            document.getElementById('skill-category-input').value = s.category || '';
+            document.getElementById('skill-name-input').value = s.name || '';
+            document.getElementById('skill-icon-input').value = s.icon || '';
+            document.getElementById('skill-order-input').value = s.order || 1;
+            document.getElementById('skill-modal').classList.add('open');
+        };
+
+        window.closeSkillModal = function () {
+            document.getElementById('skill-modal').classList.remove('open');
+        };
+
+        window.saveSkill = async function () {
+            const category = document.getElementById('skill-category-input').value.trim();
+            const name = document.getElementById('skill-name-input').value.trim();
+
+            if (!category || !name) {
+                showToast('Category and Name are required.', 'error');
+                return;
+            }
+
+            const data = {
+                category,
+                name,
+                icon: document.getElementById('skill-icon-input').value.trim(),
+                order: parseInt(document.getElementById('skill-order-input').value) || 1,
+            };
+
+            try {
+                if (editingSkillId) {
+                    await updateDoc(doc(db, 'skills', editingSkillId), data);
+                    showToast('Skill updated!', 'success');
+                } else {
+                    await addDoc(collection(db, 'skills'), data);
+                    showToast('Skill added!', 'success');
+                }
+                closeSkillModal();
+                loadSkills();
+            } catch (err) {
+                showToast('Error saving skill.', 'error');
+            }
+        };
+
+        window.deleteSkill = async function (id, title) {
+            if (!confirm(`Delete "${title}"?`)) return;
+            try {
+                await deleteDoc(doc(db, 'skills', id));
+                showToast('Skill deleted.', 'success');
+                loadSkills();
+            } catch (e) {
+                showToast('Error deleting skill.', 'error');
+            }
+        };
+
+        // ─── SERVICES ───
+        async function loadServices() {
+            const list = document.getElementById('services-list');
+            try {
+                const seeded = await seedIfEmpty('services', SEED_SERVICES);
+                const q = query(collection(db, 'services'), orderBy('order'));
+                const snap = await getDocs(q);
+                currentServices = [];
+                snap.forEach(d => currentServices.push({ id: d.id, ...d.data() }));
+                renderServices();
+                if (seeded) showToast('Services data seeded to Firebase! 🎉', 'success');
+            } catch (e) {
+                list.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Failed to load services.</p></div>`;
+            }
+        }
+
+        function renderServices() {
+            const list = document.getElementById('services-list');
+            if (currentServices.length === 0) {
+                list.innerHTML = `<div class="empty-state"><i class="fas fa-briefcase"></i><p>No services entries yet.</p></div>`;
+                return;
+            }
+            list.innerHTML = currentServices.map(s => `
+            <div class="project-item">
+                <div class="project-thumb">
+                    <i class="${s.icon || 'fas fa-star'}"></i>
+                </div>
+                <div class="project-details">
+                    <h3>${s.title}</h3>
+                    <p>${s.description}</p>
+                </div>
+                <div class="project-actions">
+                    <button class="btn-icon edit" title="Edit" onclick="openEditService('${s.id}')"><i class="fas fa-edit"></i></button>
+                    <button class="btn-icon delete" title="Delete" onclick="deleteService('${s.id}', '${s.title.replace(/'/g, "\\'")}')"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+            `).join('');
+        }
+
+        window.openServiceModal = function () {
+            editingServiceId = null;
+            currentServiceFeatures = [];
+            document.getElementById('modal-title-service').textContent = 'Add Service';
+            document.getElementById('modal-save-text-service').textContent = 'Add Service';
+            document.getElementById('srv-title-input').value = '';
+            document.getElementById('srv-desc-input').value = '';
+            document.getElementById('srv-icon-input').value = '';
+            document.getElementById('srv-order-input').value = currentServices.length + 1;
+            renderServiceFeatures();
+            document.getElementById('service-modal').classList.add('open');
+        };
+
+        window.openEditService = function (id) {
+            const s = currentServices.find(x => x.id === id);
+            if (!s) return;
+            editingServiceId = id;
+            currentServiceFeatures = [...(s.features || [])];
+            document.getElementById('modal-title-service').textContent = 'Edit Service';
+            document.getElementById('modal-save-text-service').textContent = 'Save Changes';
+            document.getElementById('srv-title-input').value = s.title || '';
+            document.getElementById('srv-desc-input').value = s.description || '';
+            document.getElementById('srv-icon-input').value = s.icon || '';
+            document.getElementById('srv-order-input').value = s.order || 1;
+            renderServiceFeatures();
+            document.getElementById('service-modal').classList.add('open');
+        };
+
+        window.closeServiceModal = function () {
+            document.getElementById('service-modal').classList.remove('open');
+        };
+
+        window.addServiceFeature = function () {
+            const input = document.getElementById('srv-feature-input');
+            const val = input.value.trim();
+            if (val && !currentServiceFeatures.includes(val)) {
+                currentServiceFeatures.push(val);
+                renderServiceFeatures();
+            }
+            input.value = '';
+            input.focus();
+        };
+
+        function renderServiceFeatures() {
+            document.getElementById('srv-features-preview').innerHTML = currentServiceFeatures.map((f, i) => `
+            <span class="tag-chip">${f} <span onclick="removeServiceFeature(${i})">✕</span></span>
+        `).join('');
+        }
+
+        window.removeServiceFeature = function (i) {
+            currentServiceFeatures.splice(i, 1);
+            renderServiceFeatures();
+        };
+
+        window.saveService = async function () {
+            const title = document.getElementById('srv-title-input').value.trim();
+            const desc = document.getElementById('srv-desc-input').value.trim();
+
+            if (!title || !desc) {
+                showToast('Title and description are required.', 'error');
+                return;
+            }
+
+            const data = {
+                title,
+                description: desc,
+                icon: document.getElementById('srv-icon-input').value.trim(),
+                features: currentServiceFeatures,
+                order: parseInt(document.getElementById('srv-order-input').value) || 1,
+            };
+
+            try {
+                if (editingServiceId) {
+                    await updateDoc(doc(db, 'services', editingServiceId), data);
+                    showToast('Service updated!', 'success');
+                } else {
+                    await addDoc(collection(db, 'services'), data);
+                    showToast('Service added!', 'success');
+                }
+                closeServiceModal();
+                loadServices();
+            } catch (err) {
+                showToast('Error saving service.', 'error');
+            }
+        };
+
+        window.deleteService = async function (id, title) {
+            if (!confirm(`Delete "${title}"?`)) return;
+            try {
+                await deleteDoc(doc(db, 'services', id));
+                showToast('Service deleted.', 'success');
+                loadServices();
+            } catch (e) {
+                showToast('Error deleting service.', 'error');
+            }
+        };
+
+        async function seedDefaultProfile() {
+            const data = {
+                name: 'Rahul Dharjiya',
+                title: 'Unity Game Developer',
+                subtitle: 'Unity Game Developer & Game Designer',
+                location: 'Surat, Gujarat, India',
+                heroDescription: "I'm a passionate and innovative game developer, currently pursuing a Bachelor of Science in Information Technology (B.Sc. IT - Sem 5) from Vidhyadeep University. My journey into game development began with a deep love for gaming.",
+                email: 'rahuldharjiya82@gmail.com',
+                phone: '+91 8160465287',
+                github: 'https://github.com/Rahul12041204',
+                linkedin: 'https://www.linkedin.com/in/rahuldharjiya/',
+                instagram: 'https://www.instagram.com/rahul_dharjiya__1204',
+                imageUrl: 'assets/Modern Architectural Portrait with Warm Lighting.png',
+                footerBio: 'Professional Unity Game Developer specializing in creating engaging and optimized gaming experiences for mobile platforms.'
+            };
+            await setDoc(doc(db, 'profile', 'main'), data);
+        }
+
+        // ─── PROFILE ───
+        async function loadProfile() {
+            try {
+                const snap = await getDoc(doc(db, 'profile', 'main'));
+                if (!snap.exists()) {
+                    await seedDefaultProfile();
+                    return loadProfile();
+                }
+                const d = snap.data();
+                document.getElementById('prof-name').value = d.name || '';
+                document.getElementById('prof-title').value = d.title || '';
+                document.getElementById('prof-subtitle').value = d.subtitle || '';
+                document.getElementById('prof-location').value = d.location || '';
+                document.getElementById('prof-hero-desc').value = d.heroDescription || '';
+                document.getElementById('prof-email').value = d.email || '';
+                document.getElementById('prof-phone').value = d.phone || '';
+                document.getElementById('prof-github').value = d.github || '';
+                document.getElementById('prof-linkedin').value = d.linkedin || '';
+                const resolvedImg = (!d.imageUrl || /Profile[13]\.(jpg|png)/i.test(d.imageUrl))
+                    ? 'assets/Modern Architectural Portrait with Warm Lighting.png'
+                    : d.imageUrl;
+                document.getElementById('prof-img').value = resolvedImg;
+                const avatarImg = document.querySelector('.admin-avatar img');
+                if (avatarImg) avatarImg.src = resolvedImg;
+                document.getElementById('prof-instagram').value = d.instagram || '';
+                document.getElementById('prof-footer-bio').value = d.footerBio || '';
+            } catch (e) { console.log('Profile load error:', e); }
+        }
+
+        window.saveProfile = async function () {
+            const data = {
+                name: document.getElementById('prof-name').value.trim(),
+                title: document.getElementById('prof-title').value.trim(),
+                subtitle: document.getElementById('prof-subtitle').value.trim(),
+                location: document.getElementById('prof-location').value.trim(),
+                heroDescription: document.getElementById('prof-hero-desc').value.trim(),
+                email: document.getElementById('prof-email').value.trim(),
+                phone: document.getElementById('prof-phone').value.trim(),
+                github: document.getElementById('prof-github').value.trim(),
+                linkedin: document.getElementById('prof-linkedin').value.trim(),
+                imageUrl: document.getElementById('prof-img').value.trim(),
+                instagram: document.getElementById('prof-instagram').value.trim(),
+                footerBio: document.getElementById('prof-footer-bio').value.trim(),
+            };
+            try {
+                await setDoc(doc(db, 'profile', 'main'), data);
+                showToast('Profile saved successfully!', 'success');
+            } catch (e) {
+                showToast('Error saving profile.', 'error');
+            }
+        };
+
+        // ─── CONTACTS ───
+        async function loadContacts(isViewing = false) {
+            const list = document.getElementById('contacts-list');
+            try {
+                const q = query(collection(db, 'contacts'), orderBy('timestamp', 'desc'));
+                const snap = await getDocs(q);
+                const contacts = [];
+                snap.forEach(d => contacts.push({ id: d.id, ...d.data() }));
+
+                const unreadContacts = contacts.filter(c => !c.read);
+                const unreadCount = unreadContacts.length;
+
+                const badge = document.getElementById('badge-contacts');
+                if (isViewing) {
+                    badge.textContent = '0';
+                    badge.style.display = 'none';
+                    document.getElementById('stat-new').textContent = '0';
+                } else {
+                    badge.textContent = unreadCount;
+                    if (unreadCount > 0) {
+                        badge.style.display = 'inline-block';
+                    } else {
+                        badge.style.display = 'none';
+                    }
+                    document.getElementById('stat-new').textContent = unreadCount;
+                }
+
+                document.getElementById('stat-contacts').textContent = contacts.length;
+
+                if (contacts.length === 0) {
+                    list.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i><p>No messages yet.</p></div>`;
+                    return;
+                }
+
+                list.innerHTML = contacts.map(c => {
+                    const date = c.timestamp?.toDate
+                        ? c.timestamp.toDate().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+                        : 'Just now';
+                    const initials = (c.name || '?').charAt(0).toUpperCase();
+                    const isNew = !c.read;
+                    return `
+                <div class="contact-item${isNew ? ' unread' : ''}" id="contact-${c.id}">
+                    <div class="contact-header">
+                        <div class="contact-avatar">${initials}</div>
+                        <div class="contact-meta">
+                            <h4>${c.name || 'Unknown'}${isNew ? ' <span class="unread-indicator">NEW</span>' : ''}</h4>
+                            <p>${c.email || ''}</p>
+                        </div>
+                        <span class="contact-time">${date}</span>
+                    </div>
+                    <div class="contact-subject">${c.subject || '(No subject)'}</div>
+                    <div class="contact-message">${c.message || ''}</div>
+                    <div class="contact-delete">
+                        <button class="btn-sm-danger" onclick="deleteContact('${c.id}')">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>`;
+                }).join('');
+
+                if (isViewing && unreadCount > 0) {
+                    const batch = writeBatch(db);
+                    unreadContacts.forEach(c => {
+                        batch.update(doc(db, 'contacts', c.id), { read: true });
+                    });
+                    await batch.commit();
+                }
+            } catch (e) {
+                console.error("Error loading contacts:", e);
+                list.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-circle"></i><p>Failed to load messages.</p></div>`;
+            }
+        }
+
+        window.deleteContact = async function (id) {
+            if (!confirm('Delete this message?')) return;
+            try {
+                await deleteDoc(doc(db, 'contacts', id));
+                const contactEl = document.getElementById('contact-' + id);
+                if (contactEl) {
+                    const isUnread = contactEl.classList.contains('unread');
+                    contactEl.remove();
+
+                    // Update total contact count in stats
+                    const statTotal = document.getElementById('stat-contacts');
+                    if (statTotal) {
+                        const currentTotal = parseInt(statTotal.textContent) || 0;
+                        statTotal.textContent = Math.max(0, currentTotal - 1);
+                    }
+
+                    // If it was unread, decrement new messages count too
+                    if (isUnread) {
+                        const statNew = document.getElementById('stat-new');
+                        if (statNew) {
+                            const currentNew = parseInt(statNew.textContent) || 0;
+                            statNew.textContent = Math.max(0, currentNew - 1);
+                        }
+                        const badge = document.getElementById('badge-contacts');
+                        if (badge) {
+                            const currentBadge = parseInt(badge.textContent) || 0;
+                            const newCount = Math.max(0, currentBadge - 1);
+                            badge.textContent = newCount;
+                            if (newCount === 0) badge.style.display = 'none';
+                        }
+                    }
+                }
+                showToast('Message deleted.', 'success');
+            } catch (e) {
+                showToast('Error deleting message.', 'error');
+            }
+        };
+
+        // ─── Toast ───
+        function showToast(msg, type = 'success') {
+            const t = document.getElementById('toast');
+            t.textContent = (type === 'success' ? '✅  ' : '❌  ') + msg;
+            t.className = `toast ${type} show`;
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        window.showToast = showToast;
+
+        // Close modal on overlay click
+        document.getElementById('project-modal').addEventListener('click', function (e) {
+            if (e.target === this) closeProjectModal();
+        });
+    </script>
+
+</body>
+
+</html>
