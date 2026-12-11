@@ -1333,9 +1333,14 @@
                 <div class="section-card">
                     <div class="section-card-header">
                         <h2>All Projects</h2>
-                        <button class="btn-add" onclick="openProjectModal()">
-                            <i class="fas fa-plus"></i> Add Project
-                        </button>
+                        <div style="display:flex;gap:10px;align-items:center;">
+                            <button class="btn-sm-danger" id="btn-clear-projects" onclick="clearAllProjects()" style="display:none;padding:9px 14px;">
+                                <i class="fas fa-trash-alt"></i> Clear All
+                            </button>
+                            <button class="btn-add" onclick="openProjectModal()">
+                                <i class="fas fa-plus"></i> Add Project
+                            </button>
+                        </div>
                     </div>
                     <div class="projects-list" id="projects-list">
                         <div class="loading"><span class="spinner"></span> Loading projects...</div>
@@ -1519,7 +1524,7 @@
             </div>
             <div class="field">
                 <label>Image URL</label>
-                <input type="url" id="proj-img-input" placeholder="https://... (or leave blank for icon)">
+                <input type="text" id="proj-img-input" placeholder="assets/webp/ColorBlockSlide.webp (or https://...)">
             </div>
             <div class="field">
                 <label>Project Link (Google Drive / Play Store / etc.)</label>
@@ -1913,16 +1918,11 @@
                 const q = query(collection(db, 'projects'), orderBy('order'));
                 const snap = await getDocs(q);
 
-                if (snap.empty) {
-                    // Seed defaults if Firestore is empty
-                    await seedDefaultProjects();
-                    return loadProjects();
-                }
-
                 currentProjects = [];
                 snap.forEach(d => currentProjects.push({ id: d.id, ...d.data() }));
                 renderProjects();
-                const visibleCount = currentProjects.filter(p => !p.hidden).length;
+                const clearBtn = document.getElementById('btn-clear-projects');
+                if (clearBtn) clearBtn.style.display = currentProjects.length > 0 ? 'inline-flex' : 'none';
                 const hiddenCount = currentProjects.filter(p => p.hidden).length;
                 document.getElementById('stat-projects').textContent = currentProjects.length
                     + (hiddenCount > 0 ? ` (${hiddenCount} hidden)` : '');
@@ -1955,7 +1955,7 @@
                         <i class="fas fa-eye${p.hidden ? '' : '-slash'}"></i>
                     </button>
                     <button class="btn-icon edit" title="Edit" onclick="openEditProject('${p.id}')"><i class="fas fa-edit"></i></button>
-                    <button class="btn-icon delete" title="Delete" onclick="deleteProject('${p.id}', '${p.title}')"><i class="fas fa-trash"></i></button>
+                    <button class="btn-icon delete" title="Delete" onclick="deleteProject('${p.id}', '${(p.title || '').replace(/'/g, "\\'")}')"><i class="fas fa-trash"></i></button>
                 </div>
             </div>
         `).join('');
@@ -2071,10 +2071,27 @@
             if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
             try {
                 await deleteDoc(doc(db, 'projects', id));
+                localStorage.removeItem('portfolio_projects');
                 showToast('Project deleted.', 'success');
                 loadProjects();
             } catch (e) {
                 showToast('Error deleting project.', 'error');
+            }
+        };
+
+        window.clearAllProjects = async function () {
+            if (currentProjects.length === 0) return;
+            if (!confirm(`Delete all ${currentProjects.length} projects? This cannot be undone.`)) return;
+            try {
+                const batch = writeBatch(db);
+                currentProjects.forEach(p => batch.delete(doc(db, 'projects', p.id)));
+                await batch.commit();
+                localStorage.removeItem('portfolio_projects');
+                showToast('All projects removed!', 'success');
+                loadProjects();
+            } catch (e) {
+                console.error(e);
+                showToast('Error clearing projects.', 'error');
             }
         };
 
