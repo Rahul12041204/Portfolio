@@ -839,6 +839,19 @@
             margin-top: 4px;
         }
 
+        .playstore-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #e3f1e8;
+            border: 1px solid var(--forest-green);
+            color: var(--forest-green);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: var(--radius-xs);
+        }
+
         /* Contacts List */
         .contact-item {
             padding: 18px 20px;
@@ -1527,8 +1540,12 @@
                 <input type="text" id="proj-img-input" placeholder="assets/webp/ColorBlockSlide.webp (or https://...)">
             </div>
             <div class="field">
-                <label>Project Link (Google Drive / Play Store / etc.)</label>
-                <input type="url" id="proj-link-input" placeholder="https://...">
+                <label>Project Video / Demo Link (Google Drive / GitHub)</label>
+                <input type="url" id="proj-link-input" placeholder="https://drive.google.com/...">
+            </div>
+            <div class="field">
+                <label><i class="fab fa-google-play" style="color:var(--forest-green)"></i> Live Play Store Link (optional)</label>
+                <input type="url" id="proj-playstore-input" placeholder="https://play.google.com/store/apps/details?id=...">
             </div>
             <div class="field">
                 <label>Tags (e.g. Unity, C#, 2D)</label>
@@ -1947,6 +1964,7 @@
                     <p>${p.description}</p>
                     <div class="project-tags-row">
                         ${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+                        ${p.playStoreUrl ? `<span class="playstore-badge"><i class="fab fa-google-play"></i> Play Store Live</span>` : ''}
                         ${p.hidden ? `<span class="hidden-badge"><i class="fas fa-eye-slash"></i> Hidden from Portfolio</span>` : ''}
                     </div>
                 </div>
@@ -1970,6 +1988,7 @@
             document.getElementById('proj-desc-input').value = '';
             document.getElementById('proj-img-input').value = '';
             document.getElementById('proj-link-input').value = '';
+            document.getElementById('proj-playstore-input').value = '';
             document.getElementById('proj-order-input').value = currentProjects.length + 1;
             document.getElementById('proj-tag-input').value = '';
             renderTags();
@@ -1987,6 +2006,7 @@
             document.getElementById('proj-desc-input').value = p.description || '';
             document.getElementById('proj-img-input').value = p.imageUrl || '';
             document.getElementById('proj-link-input').value = p.link || '';
+            document.getElementById('proj-playstore-input').value = p.playStoreUrl || '';
             document.getElementById('proj-order-input').value = p.order || 1;
             renderTags();
             document.getElementById('project-modal').classList.add('open');
@@ -2030,6 +2050,7 @@
                 description: desc,
                 imageUrl: document.getElementById('proj-img-input').value.trim(),
                 link: document.getElementById('proj-link-input').value.trim(),
+                playStoreUrl: document.getElementById('proj-playstore-input').value.trim(),
                 tags: currentTags,
                 order: newOrder,
             };
