@@ -490,18 +490,22 @@
                 const rawStore = (p.playStoreUrl || '').trim();
                 const playStoreUrl = rawStore || (validLink.includes('play.google.com') ? validLink : '');
                 const demoLink = validLink && validLink !== playStoreUrl ? validLink : '';
-                const hasAnyLink = Boolean(playStoreUrl || demoLink);
+                const primaryUrl = playStoreUrl || demoLink;
+                const hasAnyLink = Boolean(primaryUrl);
                 const imgSrc = fixImageUrl(p.imageUrl);
                 const numLabel = String(idx + 1).padStart(2, '0');
-                const cardHtml = `
-                    <div class="project-card fade-in" style="opacity:0;">
-                        <div class="project-image">
+                const imageInner = `
                             ${playStoreUrl ? `<span class="project-live-pill"><i class="fab fa-google-play"></i> LIVE</span>` : ''}
                             ${imgSrc
                         ? `<img src="${imgSrc}" alt="${p.title}" loading="lazy" decoding="async" width="400" height="200">`
                         : `<div style="display:flex;align-items:center;justify-content:center;height:200px;font-size:48px;">🎮</div>`
+                    }`;
+                const cardHtml = `
+                    <div class="project-card fade-in" style="opacity:0;">
+                        ${primaryUrl
+                        ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" class="project-image" title="${playStoreUrl ? 'Open on Google Play Store' : 'Watch Demo Video'}">${imageInner}</a>`
+                        : `<div class="project-image">${imageInner}</div>`
                     }
-                        </div>
                         <div class="project-info">
                             <span class="project-num">${numLabel}</span>
                             <h3>${p.title}</h3>
