@@ -1531,6 +1531,10 @@
                 <input type="text" id="proj-title-input" placeholder="My Awesome Game">
             </div>
             <div class="field">
+                <label>Role / Project Type (optional)</label>
+                <input type="text" id="proj-role-input" placeholder="Client Project · Unity Developer">
+            </div>
+            <div class="field">
                 <label>Description *</label>
                 <textarea id="proj-desc-input" placeholder="Short description of the project..."
                     style="min-height:80px"></textarea>
@@ -1963,6 +1967,7 @@
                     <h3>${p.title}</h3>
                     <p>${p.description}</p>
                     <div class="project-tags-row">
+                        ${p.role ? `<span class="tag" style="background:#f9edd9;color:#8a4f10;border-color:#d8b384;"><i class="fas fa-briefcase"></i> ${p.role}</span>` : ''}
                         ${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
                         ${p.playStoreUrl ? `<span class="playstore-badge"><i class="${p.playStoreUrl.includes('roblox.com') ? 'fas fa-gamepad' : 'fab fa-google-play'}"></i> ${p.playStoreUrl.includes('roblox.com') ? 'Roblox Live' : 'Play Store Live'}</span>` : ''}
                         ${p.hidden ? `<span class="hidden-badge"><i class="fas fa-eye-slash"></i> Hidden from Portfolio</span>` : ''}
@@ -1985,6 +1990,7 @@
             document.getElementById('modal-title').textContent = 'Add New Project';
             document.getElementById('modal-save-text').textContent = 'Add Project';
             document.getElementById('proj-title-input').value = '';
+            document.getElementById('proj-role-input').value = '';
             document.getElementById('proj-desc-input').value = '';
             document.getElementById('proj-img-input').value = '';
             document.getElementById('proj-link-input').value = '';
@@ -2003,6 +2009,7 @@
             document.getElementById('modal-title').textContent = 'Edit Project';
             document.getElementById('modal-save-text').textContent = 'Save Changes';
             document.getElementById('proj-title-input').value = p.title || '';
+            document.getElementById('proj-role-input').value = p.role || '';
             document.getElementById('proj-desc-input').value = p.description || '';
             document.getElementById('proj-img-input').value = p.imageUrl || '';
             document.getElementById('proj-link-input').value = p.link || '';
@@ -2047,6 +2054,7 @@
 
             const data = {
                 title,
+                role: document.getElementById('proj-role-input').value.trim(),
                 description: desc,
                 imageUrl: document.getElementById('proj-img-input').value.trim(),
                 link: document.getElementById('proj-link-input').value.trim(),
@@ -2543,6 +2551,7 @@
 
             const data = {
                 title,
+                role: document.getElementById('proj-role-input').value.trim(),
                 description: desc,
                 icon: document.getElementById('srv-icon-input').value.trim(),
                 features: currentServiceFeatures,
