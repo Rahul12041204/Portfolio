@@ -182,8 +182,8 @@
         <div class="section-header">
             <span class="section-subtitle">My Recent Work</span>
             <h2>Featured Projects</h2>
-            <p class="section-description">A selection of my recent game development projects showcasing technical
-                skills and creative solutions.</p>
+            <p class="section-description">A selection of client and studio game projects I've contributed to across
+                Unity, C#, and Roblox — showcasing gameplay mechanics, UI, and live releases.</p>
         </div>
 
         <!-- Projects loaded dynamically from Firebase Firestore -->
@@ -498,6 +498,7 @@
                 const liveBtnLabel = isPlayStoreLive ? 'Live on Play Store' : (isRobloxLive ? 'Play on Roblox' : 'Play Live');
                 const liveTitle = isPlayStoreLive ? 'Open on Google Play Store' : (isRobloxLive ? 'Play on Roblox' : 'Open Live Game');
                 const imgSrc = fixImageUrl(p.imageUrl);
+                const roleText = (p.role || '').trim();
                 const numLabel = String(idx + 1).padStart(2, '0');
                 const imageInner = `
                             ${liveUrl ? `<span class="project-live-pill"><i class="${liveIcon}"></i> LIVE</span>` : ''}
@@ -512,7 +513,10 @@
                         : `<div class="project-image">${imageInner}</div>`
                     }
                         <div class="project-info">
-                            <span class="project-num">${numLabel}</span>
+                            <div class="project-meta-row">
+                                <span class="project-num">${numLabel}</span>
+                                ${roleText ? `<span class="project-role-badge"><i class="fas fa-briefcase"></i> ${roleText}</span>` : ''}
+                            </div>
                             <h3>${p.title}</h3>
                             <p>${p.description}</p>
                             <div class="project-tags">${tags}</div>
