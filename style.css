@@ -870,14 +870,41 @@
         flex-direction: column;
     }
 
+    .project-meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.35rem;
+    }
+
     .project-num {
         font-family: var(--font-hand);
         font-size: 22px;
         font-weight: 700;
         color: var(--coral-highlight);
         line-height: 1;
-        margin-bottom: 0.25rem;
-        display: block;
+        display: inline-block;
+    }
+
+    .project-role-badge {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--ink-secondary);
+        background: var(--cream-elevated);
+        border: 1px solid var(--border-kraft-light);
+        padding: 2px 8px;
+        border-radius: var(--radius-xs);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .project-role-badge i {
+        color: var(--forest-green);
+        font-size: 0.68rem;
     }
 
     .project-info h3 {
