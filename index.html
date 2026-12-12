@@ -485,12 +485,18 @@
             grid.innerHTML = '';
             projects.forEach((p, idx) => {
                 const tags = (p.tags || []).map(t => `<span>${t}</span>`).join('');
-                const hasLink = Boolean(p.link && p.link.trim() && p.link.trim() !== '#');
+                const rawLink = (p.link || '').trim();
+                const validLink = rawLink && rawLink !== '#' ? rawLink : '';
+                const rawStore = (p.playStoreUrl || '').trim();
+                const playStoreUrl = rawStore || (validLink.includes('play.google.com') ? validLink : '');
+                const demoLink = validLink && validLink !== playStoreUrl ? validLink : '';
+                const hasAnyLink = Boolean(playStoreUrl || demoLink);
                 const imgSrc = fixImageUrl(p.imageUrl);
                 const numLabel = String(idx + 1).padStart(2, '0');
                 const cardHtml = `
                     <div class="project-card fade-in" style="opacity:0;">
                         <div class="project-image">
+                            ${playStoreUrl ? `<span class="project-live-pill"><i class="fab fa-google-play"></i> LIVE</span>` : ''}
                             ${imgSrc
                         ? `<img src="${imgSrc}" alt="${p.title}" loading="lazy" decoding="async" width="400" height="200">`
                         : `<div style="display:flex;align-items:center;justify-content:center;height:200px;font-size:48px;">🎮</div>`
@@ -501,12 +507,14 @@
                             <h3>${p.title}</h3>
                             <p>${p.description}</p>
                             <div class="project-tags">${tags}</div>
-                            ${hasLink ? `<span class="project-link-badge">View Project <i class="fas fa-arrow-right"></i></span>` : ''}
+                            ${hasAnyLink ? `
+                                <div class="project-actions-bar">
+                                    ${playStoreUrl ? `<a href="${playStoreUrl}" target="_blank" rel="noopener noreferrer" class="project-store-btn"><i class="fab fa-google-play"></i> Live on Play Store</a>` : ''}
+                                    ${demoLink ? `<a href="${demoLink}" target="_blank" rel="noopener noreferrer" class="project-link-badge">${playStoreUrl ? 'Watch Demo' : 'View Project'} <i class="fas fa-arrow-right"></i></a>` : ''}
+                                </div>` : ''}
                         </div>
                     </div>`;
-                grid.innerHTML += hasLink
-                    ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="project-link">${cardHtml}</a>`
-                    : `<div class="project-link">${cardHtml}</div>`;
+                grid.innerHTML += `<div class="project-link">${cardHtml}</div>`;
             });
 
             // Re-trigger fade observer on newly created cards
